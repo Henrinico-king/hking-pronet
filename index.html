@@ -844,7 +844,7 @@ function applyLanguage(language) {
    const heading=panel.querySelector("h4");if(heading)heading.textContent=t.details;
    panel.querySelectorAll(".service-detail-item").forEach((row,j)=>{
     const p=row.querySelector("p"),a=row.querySelector("a"),service=t.items[i][j]||"";
-    if(p)p.textContent=service;if(a){a.textContent=t.request;a.href="https://wa.me/243839111911?text="+encodeURIComponent(t.greeting+"\n\n"+(lang==="en"?"I would like information about this service:":"Je souhaite obtenir des informations sur le service suivant :")+"\\n"+(lang==="en"?"Category: ":"Catégorie : ")+t.names[i]+"\\n"+(lang==="en"?"Service: ":"Service : ")+service);}
+    if(p)p.textContent=service;if(a){a.textContent=t.request;a.href="https://wa.me/243839111911?text="+encodeURIComponent(t.greeting+"\n\n"+(lang==="en"?"I would like information about this service:":"Je souhaite obtenir des informations sur le service suivant :")+"\n"+(lang==="en"?"Category: ":"Catégorie : ")+t.names[i]+"\n"+(lang==="en"?"Service: ":"Service : ")+service);}
    });
   }
  });
