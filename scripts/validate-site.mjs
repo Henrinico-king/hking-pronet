@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
 const root = process.cwd();
-const pages = ["index.html", "privacy.html", "terms.html"];
+const pages = ["index.html", "comparateur.html", "privacy.html", "terms.html"];
 const pageIds = new Map();
 
 function idsIn(source) {
@@ -51,6 +51,8 @@ for (const page of pages) {
 const index = readFileSync(resolve(root, "index.html"), "utf8");
 const app = readFileSync(resolve(root, "assets/js/app.js"), "utf8");
 const css = readFileSync(resolve(root, "assets/css/site.css"), "utf8");
+const comparatorCss = readFileSync(resolve(root, "assets/css/comparator.css"), "utf8");
+const comparatorJs = readFileSync(resolve(root, "assets/js/comparator.js"), "utf8");
 const robots = readFileSync(resolve(root, "robots.txt"), "utf8");
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
 
