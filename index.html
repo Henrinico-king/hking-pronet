@@ -643,6 +643,16 @@ const languageSelector = document.getElementById("language");
 languageSelector.innerHTML = '<option value="fr">Français</option><option value="en">English</option>';
 languageSelector.addEventListener("change", () => applyLanguage(languageSelector.value));
 
+// Générateur centralisé : garantit des retours à la ligne réels dans WhatsApp.
+function buildWhatsAppUrl(lines) {
+  const message = lines
+    .map(line => String(line ?? "").replace(/\r\n?/g, "\n").trim())
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return "https://wa.me/243839111911?text=" + encodeURIComponent(message);
+}
+
 // FORMULAIRE WHATSAPP — MESSAGE DANS LA LANGUE ACTIVE
 document.getElementById("contactForm")
 .addEventListener("submit", function(event) {
@@ -659,16 +669,8 @@ document.getElementById("contactForm")
     return;
   }
 
-  const body = [
-    t.greeting,
-    "",
-    t.name + " : " + name,
-    t.email + " : " + email,
-    t.area + " : " + subject,
-    t.project + " : " + message
-  ].join("\n");
 
-  const url = "https://wa.me/243839111911?text=" + encodeURIComponent(body);
+  const url = buildWhatsAppUrl([t.greeting, "", t.name + " : " + name, t.email + " : " + email, t.area + " : " + subject, t.project + " : " + message]);
   window.open(url, "_blank", "noopener,noreferrer");
 });
 
@@ -844,7 +846,7 @@ function applyLanguage(language) {
    const heading=panel.querySelector("h4");if(heading)heading.textContent=t.details;
    panel.querySelectorAll(".service-detail-item").forEach((row,j)=>{
     const p=row.querySelector("p"),a=row.querySelector("a"),service=t.items[i][j]||"";
-    if(p)p.textContent=service;if(a){a.textContent=t.request;a.href="https://wa.me/243839111911?text="+encodeURIComponent(t.greeting+"\n\n"+(lang==="en"?"I would like information about this service:":"Je souhaite obtenir des informations sur le service suivant :")+"\n"+(lang==="en"?"Category: ":"Catégorie : ")+t.names[i]+"\n"+(lang==="en"?"Service: ":"Service : ")+service);}
+    if(p)p.textContent=service;if(a){a.textContent=t.request;a.href=buildWhatsAppUrl([t.greeting,"",lang==="en"?"I would like information about this service:":"Je souhaite obtenir des informations sur le service suivant :",(lang==="en"?"Category: ":"Catégorie : ")+t.names[i],(lang==="en"?"Service: ":"Service : ")+service]);}
    });
   }
  });
