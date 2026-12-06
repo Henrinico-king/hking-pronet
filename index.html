@@ -603,9 +603,11 @@ const navLinks = document.getElementById("navLinks");
 function updateMenuLabel() {
   const lang = document.documentElement.lang === "en" ? "en" : "fr";
   const opened = navLinks.classList.contains("open");
-  menuToggle.setAttribute("aria-label", lang === "en"
+  const label = lang === "en"
     ? (opened ? "Close menu" : "Open menu")
-    : (opened ? "Fermer le menu" : "Ouvrir le menu"));
+    : (opened ? "Fermer le menu" : "Ouvrir le menu");
+  menuToggle.setAttribute("aria-label", label);
+  menuToggle.setAttribute("title", label);
 }
 
 function setMenuOpen(opened) {
