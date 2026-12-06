@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
+<meta name="description" content="Comparez des offres technologiques selon la qualité, la couverture, le coût et la sécurité avec le comparateur HKïng ProNet.">
+<link rel="canonical" href="https://henrinico-king.github.io/hking-pronet/comparateur.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/comparator.css">
+<title>Comparateur intelligent | HKïng ProNet</title>
+</head>
+<body class="compare-page">
+<a class="skip-link" href="#main-content" data-i18n="skip">Passer au contenu principal</a>
+<div class="glow one"></div>
+<div class="glow two"></div>
+<header>
+  <div class="container navbar">
+    <a href="index.html#accueil" class="logo" aria-label="HKïng ProNet accueil">HK<span class="crowned">ï<span>♛</span></span>ng ProNet<small>INNOVATION • EXCELLENCE</small></a>
+    <div class="nav-actions">
+      <a class="btn btn-outline compare-back" href="index.html" data-i18n="backHome">Retour au site</a>
+      <label class="sr-only" for="compareLanguage" data-i18n="languageLabel">Choisir une langue</label>
+      <select class="language" id="compareLanguage" aria-label="Choisir une langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+  </div>
+</header>
+<main id="main-content">
+  <section class="compare-hero">
+    <div class="container">
+      <div class="section-tag" data-i18n="eyebrow">OUTIL D'AIDE À LA DÉCISION</div>
+      <h1 data-i18n="heroTitle">Comparez les offres. Décidez sur des critères clairs.</h1>
+      <p data-i18n="heroIntro">Un espace de comparaison pour examiner jusqu'à trois offres technologiques selon vos priorités, à partir des informations que vous fournissez.</p>
+      <div class="compare-disclaimer" role="note">
+        <strong data-i18n="noticeTitle">Transparence avant tout</strong>
+        <p data-i18n="noticeText">HKïng ProNet ne préremplit pas de fournisseurs, de prix ou de notes fictifs. Les notes sont saisies par vous ; les liens sources ne sont pas vérifiés automatiquement. Le résultat est un calcul indicatif, pas une certification ni une recommandation indépendante.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare-workspace">
+    <div class="container">
+      <div class="section-head compare-section-head">
+        <div class="section-tag" data-i18n="workspaceTag">VOTRE COMPARAISON</div>
+        <h2 data-i18n="workspaceTitle">Construisez une comparaison pertinente.</h2>
+        <p data-i18n="workspaceIntro">Pour obtenir un résultat utile, comparez le même type de service, avec un périmètre, une devise et une période de facturation identiques.</p>
+      </div>
+
+      <form id="compareForm">
+        <fieldset class="compare-panel">
+          <legend data-i18n="scopeLegend">1. Définir le besoin</legend>
+          <div class="compare-fields compare-fields-three">
+            <div class="compare-field">
+              <label for="serviceType" data-i18n="serviceLabel">Catégorie de service</label>
+              <select id="serviceType" required>
+                <option value="" data-i18n="servicePlaceholder">Sélectionner une catégorie</option>
+                <option value="hosting" data-i18n="serviceHosting">Hébergement web</option>
+                <option value="domain" data-i18n="serviceDomain">Nom de domaine</option>
+                <option value="cloud" data-i18n="serviceCloud">Cloud et stockage</option>
+                <option value="connectivity" data-i18n="serviceConnectivity">Connectivité Internet</option>
+                <option value="cybersecurity" data-i18n="serviceCyber">Cybersécurité</option>
+                <option value="software" data-i18n="serviceSoftware">Logiciels et outils</option>
+              </select>
+            </div>
+            <div class="compare-field">
+              <label for="currency" data-i18n="currencyLabel">Devise commune</label>
+              <select id="currency" required>
+                <option value="USD">USD — Dollar américain</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="CDF">CDF — Franc congolais</option>
+              </select>
+            </div>
+            <div class="compare-field">
+              <label for="billingCycle" data-i18n="periodLabel">Période de facturation commune</label>
+              <select id="billingCycle" required>
+                <option value="monthly" data-i18n="periodMonthly">Mensuelle</option>
+                <option value="annual" data-i18n="periodAnnual">Annuelle</option>
+                <option value="oneoff" data-i18n="periodOneoff">Paiement unique</option>
+              </select>
+            </div>
+            <div class="compare-field compare-field-wide">
+              <label for="serviceScope" data-i18n="scopeLabel">Périmètre exact à comparer</label>
+              <input id="serviceScope" type="text" maxlength="180" required data-i18n-placeholder="scopePlaceholder" placeholder="Ex. : hébergement d'un site vitrine avec certificat SSL">
+              <small data-i18n="scopeHelp">Décrivez les caractéristiques attendues afin d'éviter de comparer des offres différentes.</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="compare-panel">
+          <legend data-i18n="weightsLegend">2. Définir vos priorités</legend>
+          <p class="panel-intro" data-i18n="weightsIntro">Ajustez l'importance de chaque critère. Les pondérations seront normalisées automatiquement pour le calcul.</p>
+          <div class="weight-grid">
+            <div class="weight-control">
+              <label for="weightQuality"><span data-i18n="quality">Qualité</span><output id="weightQualityValue">30%</output></label>
+              <input id="weightQuality" type="range" min="0" max="100" step="5" value="30">
+            </div>
+            <div class="weight-control">
+              <label for="weightCoverage"><span data-i18n="coverage">Couverture</span><output id="weightCoverageValue">25%</output></label>
+              <input id="weightCoverage" type="range" min="0" max="100" step="5" value="25">
+            </div>
+            <div class="weight-control">
+              <label for="weightCost"><span data-i18n="cost">Coût total</span><output id="weightCostValue">25%</output></label>
+              <input id="weightCost" type="range" min="0" max="100" step="5" value="25">
+            </div>
+            <div class="weight-control">
+              <label for="weightSecurity"><span data-i18n="security">Sécurité</span><output id="weightSecurityValue">20%</output></label>
+              <input id="weightSecurity" type="range" min="0" max="100" step="5" value="20">
+            </div>
+          </div>
+          <p class="weight-note" data-i18n="ratingNote">Pour chaque prestataire, attribuez vous-même une note de 1 à 5 en vous appuyant sur les informations disponibles. Le site ne crée pas ces notes à votre place.</p>
+        </fieldset>
+
+        <fieldset class="compare-panel providers-panel">
+          <legend data-i18n="providersLegend">3. Saisir les offres</legend>
+          <p class="panel-intro" data-i18n="providersIntro">Ajoutez au moins deux offres comparables. La troisième est facultative. Utilisez les coûts complets lorsque vous les connaissez.</p>
+          <div class="provider-grid">
+            <section class="provider-card" aria-labelledby="providerOneTitle">
+              <div class="provider-card-head"><span class="provider-number">01</span><h3 id="providerOneTitle" data-i18n="providerOne">Prestataire A</h3></div>
+              <div class="compare-field"><label for="provider1Name" data-i18n="providerName">Nom du prestataire</label><input id="provider1Name" type="text" maxlength="90" required></div>
+              <div class="compare-field"><label for="provider1Price" data-i18n="priceLabel">Prix total comparable</label><input id="provider1Price" type="number" min="0.01" max="999999999" step="0.01" required></div>
+              <div class="rating-grid">
+                <div class="compare-field"><label for="provider1Quality" data-i18n="qualityScore">Qualité (1–5)</label><select id="provider1Quality" required><option value="" data-i18n="chooseScore">Choisir</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div>
+                <div class="compare-field"><label for="provider1Coverage" data-i18n="coverageScore">Couverture (1–5)</label><select id="provider1Coverage" required><option value="" data-i18n="chooseScore">Choisir</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div>
+                <div class="compare-field"><label for="provider1Security" data-i18n="securityScore">Sécurité (1–5)</label><select id="provider1Security" required><option value="" data-i18n="chooseScore">Choisir</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div>
+              </div>
+              <div class="compare-field"><label for="provider1Source" data-i18n="sourceLabel">Lien vers l'offre ou la source (facultatif)</label><input id="provider1Source" type="url" maxlength="500" data-i18n-placeholder="sourcePlaceholder" placeholder="https://..."></div>
+              <div class="compare-field"><label for="provider1Date" data-i18n="dateLabel">Date de vérification de vos informations</label><input id="provider1Date" type="date"></div>
+              <div class="compare-field"><label for="provider1Notes" data-i18n="notesLabel">Notes et limites (facultatif)</label><textarea id="provider1Notes" rows="2" maxlength="240"></textarea></div>
+            </section>
+
+            <section class="provider-card" aria-labelledby="providerTwoTitle">
+              <div class="provider-card-head"><span class="provider-number">02</span><h3 id="providerTwoTitle" data-i18n="providerTwo">Prestataire B</h3></div>
+              <div class="compare-field"><label for="provider2Name" data-i18n="providerName">Nom du prestataire</label><input id="provider2Name" type="text" maxlength="90" required></div>
+              <div class="compare-field"><label for="provider2Price" data-i18n="priceLabel">Prix total comparable</label><input id="provider2Price" type="number" min="0.01" max="999999999" step="0.01" required></div>
+              <div class="rating-grid">
+                <div class="compare-field"><label for="provider2Quality" data-i18n="qualityScore">Qualité (1–5)</label><select id="provider2Quality" required><option value="" data-i18n="chooseScore">Choisir</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div>
+                <div class="compare-field"><label for="provider2Coverage" data-i18n="coverageScore">Couverture (1–5)</label><select id="provider2Coverage" required><option value="" data-i18n="chooseScore">Choisir</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div>
+                <div class="compare-field"><label for="provider2Security" data-i18n="securityScore">Sécurité (1–5)</label><select id="provider2Security" required><option value="" data-i18n="chooseScore">Choisir</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div>
+              </div>
+              <div class="compare-field"><label for="provider2Source" data-i18n="sourceLabel">Lien vers l'offre ou la source (facultatif)</label><input id="provider2Source" type="url" maxlength="500" data-i18n-placeholder="sourcePlaceholder" placeholder="https://..."></div>
+              <div class="compare-field"><label for="provider2Date" data-i18n="dateLabel">Date de vérification de vos informations</label><input id="provider2Date" type="date"></div>
+              <div class="compare-field"><label for="provider2Notes" data-i18n="notesLabel">Notes et limites (facultatif)</label><textarea id="provider2Notes" rows="2" maxlength="240"></textarea></div>
+            </section>
+
+            <section class="provider-card provider-card-optional" aria-labelledby="providerThreeTitle">
+              <div class="provider-card-head"><span class="provider-number">03</span><h3 id="providerThreeTitle" data-i18n="providerThree">Prestataire C</h3><span class="optional-label" data-i18n="optional">FACULTATIF</span></div>
+              <div class="compare-field"><label for="provider3Name" data-i18n="providerName">Nom du prestataire</label><input id="provider3Name" type="text" maxlength="90"></div>
+              <div class="compare-field"><label for="provider3Price" data-i18n="priceLabel">Prix total comparable</label><input id="provider3Price" type="number" min="0.01" max="999999999" step="0.01"></div>
+              <div class="rating-grid">
+                <div class="compare-field"><label for="provider3Quality" data-i18n="qualityScore">Qualité (1–5)</label><select id="provider3Quality"><option value="" data-i18n="chooseScore">Choisir</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div>
+                <div class="compare-field"><label for="provider3Coverage" data-i18n="coverageScore">Couverture (1–5)</label><select id="provider3Coverage"><option value="" data-i18n="chooseScore">Choisir</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div>
+                <div class="compare-field"><label for="provider3Security" data-i18n="securityScore">Sécurité (1–5)</label><select id="provider3Security"><option value="" data-i18n="chooseScore">Choisir</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></div>
+              </div>
+              <div class="compare-field"><label for="provider3Source" data-i18n="sourceLabel">Lien vers l'offre ou la source (facultatif)</label><input id="provider3Source" type="url" maxlength="500" data-i18n-placeholder="sourcePlaceholder" placeholder="https://..."></div>
+              <div class="compare-field"><label for="provider3Date" data-i18n="dateLabel">Date de vérification de vos informations</label><input id="provider3Date" type="date"></div>
+              <div class="compare-field"><label for="provider3Notes" data-i18n="notesLabel">Notes et limites (facultatif)</label><textarea id="provider3Notes" rows="2" maxlength="240"></textarea></div>
+            </section>
+          </div>
+        </fieldset>
+
+        <div class="compare-actions">
+          <button class="btn btn-primary" type="submit" data-i18n="compareButton">Calculer la comparaison →</button>
+          <button class="btn btn-outline" type="reset" data-i18n="resetButton">Réinitialiser</button>
+        </div>
+        <p id="compareStatus" class="compare-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <section id="compareResults" class="compare-results" hidden aria-live="polite" aria-labelledby="resultsTitle"></section>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <a href="index.html#accueil" class="logo" aria-label="HKïng ProNet accueil">HK<span class="crowned">ï<span>♛</span></span>ng ProNet<small>INNOVATION • EXCELLENCE</small></a>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="footerHome">Accueil</a>
+        <a href="index.html#services" data-i18n="footerServices">Services</a>
+        <a href="privacy.html" data-i18n="footerPrivacy">Confidentialité</a>
+        <a href="terms.html" data-i18n="footerTerms">Conditions</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© <span id="compareYear"></span> HKïng ProNet. <span data-i18n="rights">Tous droits réservés.</span></p></div>
+  </div>
+</footer>
+<script src="assets/js/comparator.js" defer></script>
+</body>
+</html>

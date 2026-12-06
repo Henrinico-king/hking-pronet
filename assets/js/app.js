@@ -166,7 +166,7 @@ document.querySelectorAll(".service-card").forEach((card, index) => {
 
 const copy = {
 fr: {
-nav:["Accueil","Services","Méthode","À propos","Nos valeurs","Engagements","Contact"],
+nav:["Accueil","Services","Comparateur","Méthode","À propos","Nos valeurs","Engagements","Contact"],
 eyebrow:"L'innovation au service de vos ambitions",
 hero:["Connecter les idées.","Concevoir l’avenir."],
 heroText:"HKïng ProNet accompagne les particuliers, entrepreneurs, entreprises, organisations et institutions à travers des solutions technologiques, numériques, créatives et professionnelles.",
@@ -205,11 +205,11 @@ requestTypes:["Nature de votre demande","Demande d'information","Demande de devi
 options:["Domaine qui vous intéresse","Technologie & Digital","Communication & Médias","Design & Créativité","Business & Services","Autre demande"],
 timelines:["Délai envisagé (facultatif)","Dès que possible","Dans les deux semaines","Dans le mois","Dans 1 à 3 mois","Flexible / À définir"],
 budgets:["Budget indicatif (facultatif)","Moins de 100 USD","100 à 500 USD","500 à 1 000 USD","1 000 à 5 000 USD","Plus de 5 000 USD","À définir / Besoin de conseil"],
-footer:["Accueil","Services","À propos","Contact","Engagements","Confidentialité","Conditions"],rights:"Tous droits réservés.",
+footer:["Accueil","Services","Comparateur","À propos","Contact","Engagements","Confidentialité","Conditions"],rights:"Tous droits réservés.",
 greeting:"Bonjour HKïng ProNet,",name:"Nom",email:"E-mail",requestType:"Type de demande",area:"Domaine",timeline:"Délai souhaité",budget:"Budget indicatif",notSpecified:"Non précisé",project:"Projet",required:"Veuillez compléter les champs obligatoires."
 },
 en: {
-nav:["Home","Services","Method","About","Our values","Commitments","Contact"],
+nav:["Home","Services","Compare","Method","About","Our values","Commitments","Contact"],
 eyebrow:"Innovation serving your ambitions",
 hero:["Connect ideas.","Shape the future."],
 heroText:"HKïng ProNet supports individuals, entrepreneurs, businesses, organizations and institutions through technological, digital, creative and professional solutions.",
@@ -248,7 +248,7 @@ requestTypes:["Type of enquiry","Request for information","Request a quote","Col
 options:["Select an area of interest","Technology & Digital","Communication & Media","Design & Creativity","Business & Services","Other enquiry"],
 timelines:["Expected timeline (optional)","As soon as possible","Within two weeks","Within one month","Within 1 to 3 months","Flexible / To be discussed"],
 budgets:["Indicative budget (optional)","Under USD 100","USD 100–500","USD 500–1,000","USD 1,000–5,000","Over USD 5,000","To be discussed / Need guidance"],
-footer:["Home","Services","About","Contact","Commitments","Privacy","Terms"],rights:"All rights reserved.",
+footer:["Home","Services","Compare","About","Contact","Commitments","Privacy","Terms"],rights:"All rights reserved.",
 greeting:"Hello HKïng ProNet,",name:"Name",email:"Email",requestType:"Enquiry type",area:"Area",timeline:"Expected timeline",budget:"Indicative budget",notSpecified:"Not specified",project:"Project",required:"Please complete all required fields."
 }
 };
