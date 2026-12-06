@@ -53,6 +53,7 @@ const app = readFileSync(resolve(root, "assets/js/app.js"), "utf8");
 const css = readFileSync(resolve(root, "assets/css/site.css"), "utf8");
 const comparatorCss = readFileSync(resolve(root, "assets/css/comparator.css"), "utf8");
 const comparatorJs = readFileSync(resolve(root, "assets/js/comparator.js"), "utf8");
+const comparatorPage = readFileSync(resolve(root, "comparateur.html"), "utf8");
 const robots = readFileSync(resolve(root, "robots.txt"), "utf8");
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
 
@@ -61,6 +62,12 @@ assert.doesNotMatch(index, /<input[^>]*type=["']email["'][^>]*required/i, "Email
 assert.match(app, /https:\/\/wa\.me\/243839111911\?text=/, "Official WhatsApp endpoint is missing");
 assert.doesNotMatch(index + app, /243827060899/, "An obsolete WhatsApp number is present");
 assert.doesNotMatch(app, /innerHTML|document\.write\s*\(|eval\s*\(/, "Unsafe DOM/code execution API detected");
+assert.match(index, /href=["']comparateur\.html["']/, "Main navigation must link to the comparison tool");
+assert.match(comparatorPage, /id=["']compareForm["']/, "Comparator form is missing");
+assert.match(comparatorJs, /https:\/\/wa\.me\/243839111911\?text=/, "Comparator must use the official WhatsApp destination");
+assert.doesNotMatch(comparatorJs, /innerHTML|document\.write\s*\(|eval\s*\(/, "Unsafe comparator DOM/code execution API detected");
+assert.match(comparatorJs, /lowestPrice \/ provider\.price/, "Transparent relative-cost calculation is missing");
+assert.equal((comparatorCss.match(/\{/g) ?? []).length, (comparatorCss.match(/\}/g) ?? []).length, "Comparator CSS braces are unbalanced");
 assert.match(robots, /Sitemap:\s*https:\/\/henrinico-king\.github\.io\/hking-pronet\/sitemap\.xml/);
 assert.match(sitemap, /privacy\.html/);
 assert.match(sitemap, /terms\.html/);
