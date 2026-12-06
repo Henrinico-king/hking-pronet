@@ -544,23 +544,15 @@ Sur demande et selon les projets
 </div>
 
 <form class="contact-form" id="contactForm">
-<input type="text" id="name" placeholder="Votre nom ou organisation" required maxlength="100">
-<input type="email" id="email" placeholder="Votre adresse e-mail" required maxlength="150">
-<select id="subject" required>
-<option value="">Domaine qui vous intéresse</option>
-<option>Technologie & Digital</option>
-<option>Communication & Médias</option>
-<option>Design & Créativité</option>
-<option>Business & Services</option>
-<option>Partenariat / Collaboration</option>
-<option>Autre demande</option>
-</select>
+<input type="text" id="name" placeholder="Votre nom ou organisation" required maxlength="100" autocomplete="name">
+<input type="email" id="email" placeholder="Votre adresse e-mail" required maxlength="150" autocomplete="email">
+<select id="requestType" required><option value="">Nature de votre demande</option><option value="information">Demande d'information</option><option value="quote">Demande de devis</option><option value="collaboration">Collaboration</option><option value="partnership">Partenariat</option></select>
+<select id="subject" required><option value="">Domaine qui vous intéresse</option><option>Technologie & Digital</option><option>Communication & Médias</option><option>Design & Créativité</option><option>Business & Services</option><option>Autre demande</option></select>
+<select id="timeline"><option value="">Délai envisagé (facultatif)</option><option value="urgent">Dès que possible</option><option value="2weeks">Dans les deux semaines</option><option value="1month">Dans le mois</option><option value="1to3months">Dans 1 à 3 mois</option><option value="flexible">Flexible / À définir</option></select>
+<select id="budget"><option value="">Budget indicatif (facultatif)</option><option value="under100">Moins de 100 USD</option><option value="100to500">100 à 500 USD</option><option value="500to1000">500 à 1 000 USD</option><option value="1000to5000">1 000 à 5 000 USD</option><option value="over5000">Plus de 5 000 USD</option><option value="tbd">À définir / Besoin de conseil</option></select>
 <textarea id="message" placeholder="Décrivez brièvement votre projet..." required maxlength="2000"></textarea>
 <button type="submit" class="btn btn-primary">Envoyer ma demande via WhatsApp →</button>
-<p style="font-size:10px;color:#a7b0c5;">
-Vos informations seront utilisées pour préparer votre message WhatsApp.
-Aucun compte ni paiement n'est nécessaire.
-</p>
+<p style="font-size:10px;color:#a7b0c5;">Vos informations servent à préparer votre message WhatsApp. Aucun compte ni paiement n'est nécessaire. Les champs délai et budget sont facultatifs.</p>
 </form>
 
 </div>
@@ -661,16 +653,13 @@ document.getElementById("contactForm")
   const t = copy[lang];
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
-  const subject = document.getElementById("subject").value;
+  const requestType = document.getElementById("requestType");
+  const subject = document.getElementById("subject");
+  const timeline = document.getElementById("timeline");
+  const budget = document.getElementById("budget");
   const message = document.getElementById("message").value.trim();
-
-  if (!name || !email || !subject || !message) {
-    alert(t.required);
-    return;
-  }
-
-
-  const url = buildWhatsAppUrl([t.greeting, "", t.name + " : " + name, t.email + " : " + email, t.area + " : " + subject, t.project + " : " + message]);
+  if (!name || !email || !requestType.value || !subject.value || !message) { alert(t.required); return; }
+  const url = buildWhatsAppUrl([t.greeting,"",t.name+" : "+name,t.email+" : "+email,t.requestType+" : "+requestType.options[requestType.selectedIndex].text,t.area+" : "+subject.options[subject.selectedIndex].text,t.timeline+" : "+(timeline.value?timeline.options[timeline.selectedIndex].text:t.notSpecified),t.budget+" : "+(budget.value?budget.options[budget.selectedIndex].text:t.notSpecified),t.project+" : "+message]);
   window.open(url, "_blank", "noopener,noreferrer");
 });
 
@@ -789,10 +778,13 @@ aboutButton:"Parlons de votre projet →",valuesTag:"Notre engagement",valuesTit
 values:[["Innovation","Explorer des approches modernes pour répondre aux défis d'aujourd'hui et de demain."],["Professionnalisme","Privilégier la rigueur, la qualité et le respect des engagements définis avec chaque client."],["Accessibilité","Concevoir des solutions compréhensibles, adaptées aux besoins et aux moyens disponibles."]],
 contactTag:"Entrons en contact",contactTitle:"Votre prochaine idée mérite une solution.",contactIntro:"Présentez-nous votre besoin. Nous pourrons échanger sur votre projet et étudier les possibilités de collaboration.",
 contactLabels:["WHATSAPP PROFESSIONNEL","COURRIER ÉLECTRONIQUE","DISPONIBILITÉ"],availability:"Sur demande et selon les projets",
-form:["Votre nom ou organisation","Votre adresse e-mail","Domaine qui vous intéresse","Décrivez brièvement votre projet...","Envoyer ma demande via WhatsApp →","Vos informations seront utilisées pour préparer votre message WhatsApp. Aucun compte ni paiement n'est nécessaire."],
-options:["Domaine qui vous intéresse","Technologie & Digital","Communication & Médias","Design & Créativité","Business & Services","Partenariat / Collaboration","Autre demande"],
+form:["Votre nom ou organisation","Votre adresse e-mail","Décrivez brièvement votre projet...","Envoyer ma demande via WhatsApp →","Vos informations servent à préparer votre message WhatsApp. Aucun compte ni paiement n'est nécessaire. Les champs délai et budget sont facultatifs."],
+requestTypes:["Nature de votre demande","Demande d'information","Demande de devis","Collaboration","Partenariat"],
+options:["Domaine qui vous intéresse","Technologie & Digital","Communication & Médias","Design & Créativité","Business & Services","Autre demande"],
+timelines:["Délai envisagé (facultatif)","Dès que possible","Dans les deux semaines","Dans le mois","Dans 1 à 3 mois","Flexible / À définir"],
+budgets:["Budget indicatif (facultatif)","Moins de 100 USD","100 à 500 USD","500 à 1 000 USD","1 000 à 5 000 USD","Plus de 5 000 USD","À définir / Besoin de conseil"],
 footer:["Accueil","Services","À propos","Contact"],rights:"Tous droits réservés.",
-greeting:"Bonjour HKïng ProNet,",name:"Nom",email:"E-mail",area:"Domaine",project:"Projet",required:"Veuillez compléter tous les champs."
+greeting:"Bonjour HKïng ProNet,",name:"Nom",email:"E-mail",requestType:"Type de demande",area:"Domaine",timeline:"Délai souhaité",budget:"Budget indicatif",notSpecified:"Non précisé",project:"Projet",required:"Veuillez compléter les champs obligatoires."
 },
 en: {
 nav:["Home","Services","About","Our values","Contact"],
@@ -819,10 +811,13 @@ aboutButton:"Let's discuss your project →",valuesTag:"Our commitment",valuesTi
 values:[["Innovation","Explore modern approaches to meet today's and tomorrow's challenges."],["Professionalism","Prioritize rigor, quality and respect for commitments made with every client."],["Accessibility","Design clear solutions adapted to needs and available resources."]],
 contactTag:"Get in touch",contactTitle:"Your next idea deserves a solution.",contactIntro:"Tell us what you need. We can discuss your project and explore opportunities for collaboration.",
 contactLabels:["PROFESSIONAL WHATSAPP","EMAIL","AVAILABILITY"],availability:"Upon request and depending on the project",
-form:["Your name or organization","Your email address","Area of interest","Briefly describe your project...","Send my request via WhatsApp →","Your information will be used to prepare your WhatsApp message. No account or payment is required."],
-options:["Select an area of interest","Technology & Digital","Communication & Media","Design & Creativity","Business & Services","Partnership / Collaboration","Other enquiry"],
+form:["Your name or organization","Your email address","Briefly describe your project...","Send my request via WhatsApp →","Your details are used to prepare your WhatsApp message. No account or payment is required. Timeline and budget are optional."],
+requestTypes:["Type of enquiry","Request for information","Request a quote","Collaboration","Partnership"],
+options:["Select an area of interest","Technology & Digital","Communication & Media","Design & Creativity","Business & Services","Other enquiry"],
+timelines:["Expected timeline (optional)","As soon as possible","Within two weeks","Within one month","Within 1 to 3 months","Flexible / To be discussed"],
+budgets:["Indicative budget (optional)","Under USD 100","USD 100–500","USD 500–1,000","USD 1,000–5,000","Over USD 5,000","To be discussed / Need guidance"],
 footer:["Home","Services","About","Contact"],rights:"All rights reserved.",
-greeting:"Hello HKïng ProNet,",name:"Name",email:"Email",area:"Area",project:"Project",required:"Please complete all required fields."
+greeting:"Hello HKïng ProNet,",name:"Name",email:"Email",requestType:"Enquiry type",area:"Area",timeline:"Expected timeline",budget:"Indicative budget",notSpecified:"Not specified",project:"Project",required:"Please complete all required fields."
 }
 };
 
@@ -858,13 +853,14 @@ function applyLanguage(language) {
  document.querySelectorAll(".contact-detail").forEach((el,i)=>{const strong=el.querySelector("strong");if(strong)strong.textContent=t.contactLabels[i];if(i===2&&strong&&strong.nextSibling)strong.nextSibling.textContent="\n"+t.availability+"\n";});
  const form=document.getElementById("contactForm");
  if(form){
-  ["#name","#email","#subject","#message"].forEach((s,i)=>{
-   const el=form.querySelector(s);
-   if(el){el.placeholder=t.form[i];el.setAttribute("aria-label",t.form[i]);}
-  });
-  form.querySelectorAll("#subject option").forEach((el,i)=>{if(t.options[i])el.textContent=t.options[i];});
-  const submit=form.querySelector("button[type=submit]");if(submit)submit.textContent=t.form[4];
-  const note=form.querySelector("button + p");if(note)note.textContent=t.form[5];
+  ["#name","#email"].forEach((selector,i)=>{const el=form.querySelector(selector);if(el){el.placeholder=t.form[i];el.setAttribute("aria-label",t.form[i]);}});
+  const messageField=form.querySelector("#message");if(messageField){messageField.placeholder=t.form[2];messageField.setAttribute("aria-label",t.form[2]);}
+  const translateOptions=(selector,options)=>form.querySelectorAll(selector+" option").forEach((el,i)=>{if(options[i])el.textContent=options[i];});
+  translateOptions("#requestType",t.requestTypes);translateOptions("#subject",t.options);translateOptions("#timeline",t.timelines);translateOptions("#budget",t.budgets);
+  const labels={"#requestType":t.requestTypes[0],"#subject":t.options[0],"#timeline":t.timelines[0],"#budget":t.budgets[0]};
+  Object.entries(labels).forEach(([selector,label])=>{const el=form.querySelector(selector);if(el)el.setAttribute("aria-label",label);});
+  const submit=form.querySelector("button[type=submit]");if(submit)submit.textContent=t.form[3];
+  const note=form.querySelector("button + p");if(note)note.textContent=t.form[4];
  }
  document.querySelectorAll(".footer-links a").forEach((el,i)=>{if(t.footer[i])el.textContent=t.footer[i];});
  const footer=document.querySelector(".footer-bottom p");if(footer)footer.innerHTML="© <span id='year'>"+new Date().getFullYear()+"</span> HKïng ProNet. "+t.rights;
