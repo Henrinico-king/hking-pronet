@@ -159,6 +159,90 @@ section{padding:95px 0}
 .service-card p{font-size:13px;color:var(--muted);margin-bottom:20px}
 .service-card ul{list-style:none;display:grid;gap:8px;color:#d6deed;font-size:12px}
 .service-card li::before{content:"✦";color:var(--gold);margin-right:9px}
+  
+/* HKÏNG PRONET — INTERFACE INTERACTIVE DES SERVICES */
+
+.service-toggle {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: 1px solid #d6ad45;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #d6ad45, #f5d77b);
+  color: #101827;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.service-toggle:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(214,173,69,.25);
+}
+
+.service-details {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid rgba(214,173,69,.35);
+  border-radius: 12px;
+  background: rgba(10,18,34,.85);
+}
+
+.service-details[hidden] {
+  display: none;
+}
+
+.service-details h4 {
+  margin-bottom: 18px;
+  color: #f5d77b;
+  font-size: 16px;
+}
+
+.service-detail-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.service-detail-item p {
+  margin: 0;
+  color: #e5eaf2;
+  font-size: 13px;
+}
+
+.service-request {
+  display: inline-block;
+  padding: 9px 14px;
+  border-radius: 6px;
+  background: #0eaa75;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .3s ease;
+}
+
+.service-request:hover {
+  background: #087d57;
+  transform: translateY(-2px);
+}
+
+@media(max-width:650px) {
+  .service-detail-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .service-request {
+    width: 100%;
+    text-align: center;
+  }
+}
 
 /* ABOUT */
 .about-grid{
@@ -590,6 +674,90 @@ document.getElementById("contactForm")
   window.open(url, "_blank", "noopener,noreferrer");
 });
 
+// HKÏNG PRONET — INTERACTION DES SERVICES
+document.querySelectorAll(".service-card").forEach((card, index) => {
+  const titles = [
+    "Technologie & Digital",
+    "Communication & Médias",
+    "Design & Créativité",
+    "Business & Services"
+  ];
+
+  const title = card.querySelector("h3");
+  const list = card.querySelector("ul");
+
+  if (!title || !list) return;
+
+  // Bouton de découverte
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "service-toggle";
+  toggle.textContent = "Découvrir les prestations";
+  toggle.setAttribute("aria-expanded", "false");
+
+  // Zone de détails
+  const details = document.createElement("div");
+  details.className = "service-details";
+  details.hidden = true;
+
+  const heading = document.createElement("h4");
+  heading.textContent = "Comment pouvons-nous vous accompagner ?";
+  details.appendChild(heading);
+
+  // Préparation des demandes WhatsApp
+  list.querySelectorAll("li").forEach(item => {
+    const serviceName = item.textContent.trim();
+
+    const serviceRow = document.createElement("div");
+    serviceRow.className = "service-detail-item";
+
+    const serviceText = document.createElement("p");
+    serviceText.textContent = serviceName;
+
+    const request = document.createElement("a");
+    request.className = "service-request";
+    request.textContent = "Demander ce service";
+    request.href =
+      "https://wa.me/243839111911?text=" +
+      encodeURIComponent(
+        "Bonjour HKïng ProNet,\n\nJe souhaite obtenir des informations sur le service suivant :\n" +
+        "Catégorie : " + titles[index] + "\n" +
+        "Service : " + serviceName +
+        "\n\nMerci de me contacter."
+      );
+    request.target = "_blank";
+    request.rel = "noopener noreferrer";
+
+    serviceRow.appendChild(serviceText);
+    serviceRow.appendChild(request);
+    details.appendChild(serviceRow);
+  });
+
+  toggle.addEventListener("click", () => {
+    const willOpen = details.hidden;
+
+    // Fermer les autres catégories
+    document.querySelectorAll(".service-details").forEach(panel => {
+      panel.hidden = true;
+    });
+
+    document.querySelectorAll(".service-toggle").forEach(button => {
+      button.setAttribute("aria-expanded", "false");
+      button.textContent = "Découvrir les prestations";
+    });
+
+    details.hidden = !willOpen;
+    toggle.setAttribute("aria-expanded", String(willOpen));
+    toggle.textContent = willOpen
+      ? "Fermer les prestations"
+      : "Découvrir les prestations";
+  });
+
+  list.hidden = true;
+  card.appendChild(toggle);
+  card.appendChild(details);
+});
+  
 // ANNÉE AUTOMATIQUE
 document.getElementById("year").textContent =
   new Date().getFullYear();
