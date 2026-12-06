@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+
+const root = process.cwd();
+const pages = ["index.html", "privacy.html", "terms.html"];
+const pageIds = new Map();
+
+function idsIn(source) {
+  return [...source.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+}
+
+for (const page of pages) {
+  const fullPath = resolve(root, page);
+  assert.ok(existsSync(fullPath), `Missing page: ${page}`);
+  const html = readFileSync(fullPath, "utf8");
+  const ids = idsIn(html);
+  assert.equal(new Set(ids).size, ids.length, `Duplicate id in ${page}`);
+  pageIds.set(page, new Set(ids));
+
+  assert.match(html, /http-equiv=["']Content-Security-Policy["']/i, `Missing CSP in ${page}`);
+  assert.match(html, /script-src 'self'/, `CSP must restrict scripts to same-origin files in ${page}`);
+  assert.doesNotMatch(html, /<style[\s>]/i, `Inline style block found in ${page}`);
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/i, `Inline script found in ${page}`);
+  assert.doesNotMatch(html, /\sstyle=["']/i, `Inline style attribute found in ${page}`);
+  assert.doesNotMatch(html, /\son[a-z]+\s*=/i, `Inline event handler found in ${page}`);
+
+  const attributes = [...html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)].map(match => match[1]);
+  for (const value of attributes) {
+    if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(value)) continue;
+    const [targetPath, fragment] = value.split("#");
+    const destination = targetPath
+      ? resolve(root, dirname(page), decodeURIComponent(targetPath.split("?")[0]))
+      : fullPath;
+    assert.ok(existsSync(destination), `Broken local link/resource in ${page}: ${value}`);
+
+    if (fragment && destination.toLowerCase().endsWith(".html")) {
+      const destinationPage = pages.find(candidate => resolve(root, candidate) === destination);
+      if (destinationPage) {
+        const targetIds = pageIds.get(destinationPage) ?? new Set(idsIn(readFileSync(destination, "utf8")));
+        assert.ok(targetIds.has(decodeURIComponent(fragment)), `Broken anchor in ${page}: ${value}`);
+      }
+    }
+  }
+
+  for (const match of html.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)) {
+    assert.match(match[0], /rel=["'][^"']*noopener/i, `External new-tab link needs rel=noopener in ${page}`);
+  }
+}
+
+const index = readFileSync(resolve(root, "index.html"), "utf8");
+const app = readFileSync(resolve(root, "assets/js/app.js"), "utf8");
+const css = readFileSync(resolve(root, "assets/css/site.css"), "utf8");
+const robots = readFileSync(resolve(root, "robots.txt"), "utf8");
+const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
+
+assert.match(index, /id=["']privacyConsent["'][^>]*required/i, "Consent checkbox must be required");
+assert.doesNotMatch(index, /<input[^>]*type=["']email["'][^>]*required/i, "Email should remain optional");
+assert.match(app, /https:\/\/wa\.me\/243839111911\?text=/, "Official WhatsApp endpoint is missing");
+assert.doesNotMatch(index + app, /243827060899/, "An obsolete WhatsApp number is present");
+assert.doesNotMatch(app, /innerHTML|document\.write\s*\(|eval\s*\(/, "Unsafe DOM/code execution API detected");
+assert.match(robots, /Sitemap:\s*https:\/\/henrinico-king\.github\.io\/hking-pronet\/sitemap\.xml/);
+assert.match(sitemap, /privacy\.html/);
+assert.match(sitemap, /terms\.html/);
+assert.equal((css.match(/\{/g) ?? []).length, (css.match(/\}/g) ?? []).length, "CSS braces are unbalanced");
+
+console.log(`Static validation passed: ${pages.length} HTML pages, local links/assets, CSP baseline, form safeguards and CSS structure.`);

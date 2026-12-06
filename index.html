@@ -6,12 +6,14 @@
 <title>HKïng ProNet | Innovation, Technologie & Solutions</title>
 <meta name="description" content="HKïng ProNet : solutions technologiques, digitales, communication, design et services professionnels.">
 <meta name="theme-color" content="#080b16">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://henrinico-king.github.io/hking-pronet/">
 <meta property="og:url" content="https://henrinico-king.github.io/hking-pronet/">
 <meta name="twitter:card" content="summary">
 <meta property="og:title" content="HKïng ProNet">
-<meta property="og:description" content="Connecter les idées. Concevoir l'avenir.">
+<meta property="og:description" content="Des solutions numériques, technologiques, créatives et professionnelles, pensées autour de vos besoins.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HKïng ProNet">
 <meta property="og:locale" content="fr_CD">
@@ -20,346 +22,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/site.css">
 
-<style>
-:root {
-  --bg:#080b16;
-  --surface:#10172a;
-  --gold:#f5c76a;
-  --cyan:#36e5f5;
-  --purple:#a77bff;
-  --white:#f5f7ff;
-  --muted:#a7b0c5;
-  --line:rgba(255,255,255,.10);
-  --radius:20px;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:95px}
-body{
-  font-family:'Inter',sans-serif;
-  background:var(--bg);
-  color:var(--white);
-  line-height:1.7;
-  overflow-x:hidden;
-}
-a{color:inherit;text-decoration:none}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.container{width:min(1160px,90%);margin:auto}
-.glow{
-  position:fixed;width:350px;height:350px;
-  border-radius:50%;filter:blur(130px);
-  opacity:.12;pointer-events:none;z-index:-1;
-}
-.glow.one{background:var(--cyan);top:10%;left:-180px}
-.glow.two{background:var(--purple);bottom:5%;right:-180px}
 
-/* ACCESSIBILITÉ */
-.skip-link{position:absolute;left:14px;top:-100px;z-index:200;padding:11px 16px;border-radius:9px;background:var(--gold);color:#17121a;font-weight:800}
-.skip-link:focus{top:14px}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
-.contact-detail a{color:var(--white);text-decoration:underline;text-decoration-color:rgba(54,229,245,.55);text-underline-offset:3px}
-.contact-detail a:hover{color:var(--cyan)}
-
-/* HEADER */
-header{
-  position:sticky;top:0;z-index:100;
-  background:rgba(8,11,22,.91);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--line);
-}
-.navbar{
-  min-height:82px;display:flex;
-  justify-content:space-between;align-items:center;gap:20px;
-}
-.logo{
-  font-family:'Orbitron',sans-serif;
-  font-size:clamp(19px,3vw,27px);
-  font-weight:900;letter-spacing:-1.5px;
-  white-space:nowrap;color:var(--gold);
-  text-shadow:0 0 5px rgba(245,199,106,.8),0 0 18px rgba(245,199,106,.4);
-}
-.logo .crowned{position:relative;color:white;text-shadow:0 0 12px var(--cyan)}
-.logo .crowned span{
-  position:absolute;top:-19px;left:0;
-  font-size:13px;color:var(--gold);
-  text-shadow:0 0 10px var(--gold);
-}
-.logo small{
-  display:block;font-family:'Inter',sans-serif;
-  font-size:8px;letter-spacing:4px;
-  text-align:center;color:var(--cyan);text-shadow:none;
-}
-.nav-links{display:flex;align-items:center;gap:25px;list-style:none}
-.nav-links a{color:var(--muted);font-size:13px;font-weight:600;transition:.3s}
-.nav-links a:hover{color:var(--cyan)}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.language{
-  background:#151d31;border:1px solid var(--line);
-  color:white;padding:9px;border-radius:9px;
-  max-width:125px;font-size:11px;
-}
-.menu-toggle{
-  display:none;background:transparent;color:white;
-  border:1px solid var(--line);padding:8px 12px;border-radius:8px;
-}
-
-/* BUTTONS */
-.btn{
-  display:inline-flex;justify-content:center;align-items:center;
-  gap:8px;padding:13px 22px;border-radius:10px;
-  font-weight:800;font-size:13px;
-  transition:.3s;border:1px solid transparent;
-}
-.btn-primary{
-  background:linear-gradient(110deg,#f5c76a,#fff0b9);
-  color:#17121a;box-shadow:0 0 22px rgba(245,199,106,.18);
-}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 30px rgba(245,199,106,.35)}
-.btn-outline{
-  border-color:rgba(54,229,245,.45);
-  color:var(--cyan);background:rgba(54,229,245,.04);
-}
-.btn-outline:hover{background:rgba(54,229,245,.12);transform:translateY(-3px)}
-
-/* HERO */
-.hero{min-height:670px;display:flex;align-items:center;padding:100px 0;position:relative}
-.hero-content{max-width:800px}
-.eyebrow{
-  color:var(--cyan);font-size:12px;letter-spacing:3px;
-  text-transform:uppercase;font-weight:800;margin-bottom:22px;
-}
-.hero h1{
-  font-size:clamp(39px,7vw,76px);
-  line-height:1.12;letter-spacing:-3px;margin-bottom:25px;
-}
-.hero h1 span{
-  background:linear-gradient(100deg,var(--gold),white,var(--cyan));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero p{max-width:650px;color:var(--muted);font-size:16px;margin-bottom:30px}
-.hero-buttons{display:flex;flex-wrap:wrap;gap:13px}
-.hero-bottom{margin-top:65px;display:flex;flex-wrap:wrap;gap:30px}
-.hero-bottom span{color:var(--muted);font-size:12px}
-.hero-bottom strong{color:var(--gold);margin-right:7px}
-
-/* SECTIONS */
-section{padding:95px 0}
-.section-head{max-width:690px;margin-bottom:45px}
-.section-tag{
-  color:var(--cyan);font-size:11px;font-weight:800;
-  letter-spacing:3px;text-transform:uppercase;
-}
-.section-head h2{
-  font-size:clamp(29px,5vw,45px);
-  line-height:1.2;margin:13px 0;letter-spacing:-1.5px;
-}
-.section-head p{color:var(--muted);font-size:14px}
-
-/* SERVICES */
-.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.service-card{
-  background:linear-gradient(145deg,#121b30,#0d1322);
-  border:1px solid var(--line);border-radius:var(--radius);
-  padding:32px;transition:.35s;position:relative;overflow:hidden;
-}
-.service-card:hover{
-  transform:translateY(-6px);
-  border-color:rgba(54,229,245,.45);
-  box-shadow:0 15px 45px rgba(0,0,0,.25);
-}
-.service-icon{font-size:29px;margin-bottom:20px;display:inline-block}
-.service-card h3{font-size:21px;margin-bottom:12px}
-.service-card p{font-size:13px;color:var(--muted);margin-bottom:20px}
-.service-card ul{list-style:none;display:grid;gap:8px;color:#d6deed;font-size:12px}
-.service-card li::before{content:"✦";color:var(--gold);margin-right:9px}
-  
-/* HKÏNG PRONET — INTERFACE INTERACTIVE DES SERVICES */
-
-.service-toggle {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 12px 22px;
-  border: 1px solid #d6ad45;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #d6ad45, #f5d77b);
-  color: #101827;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .3s ease;
-}
-
-.service-toggle:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(214,173,69,.25);
-}
-
-.service-details {
-  margin-top: 22px;
-  padding: 20px;
-  border: 1px solid rgba(214,173,69,.35);
-  border-radius: 12px;
-  background: rgba(10,18,34,.85);
-}
-
-.service-details[hidden] {
-  display: none;
-}
-
-.service-details h4 {
-  margin-bottom: 18px;
-  color: #f5d77b;
-  font-size: 16px;
-}
-
-.service-detail-item {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 13px 0;
-  border-bottom: 1px solid rgba(255,255,255,.09);
-}
-
-.service-detail-item p {
-  margin: 0;
-  color: #e5eaf2;
-  font-size: 13px;
-}
-
-.service-request {
-  display: inline-block;
-  padding: 9px 14px;
-  border-radius: 6px;
-  background: #0eaa75;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: .3s ease;
-}
-
-.service-request:hover {
-  background: #087d57;
-  transform: translateY(-2px);
-}
-
-@media(max-width:650px) {
-  .service-detail-item {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .service-request {
-    width: 100%;
-    text-align: center;
-  }
-}
-
-/* ABOUT */
-.about-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:55px;align-items:center;
-}
-.about-panel{
-  padding:35px;border-radius:var(--radius);
-  background:linear-gradient(145deg,#17233c,#10172a);
-  border:1px solid var(--line);
-}
-.about-panel .big-mark{
-  font-family:'Orbitron',sans-serif;font-size:clamp(38px,6vw,65px);
-  font-weight:900;color:var(--gold);
-  text-shadow:0 0 25px rgba(245,199,106,.3);
-}
-.about-panel p{color:var(--muted);font-size:13px;margin-top:15px}
-.about-copy h2{font-size:36px;line-height:1.25;margin:15px 0}
-.about-copy p{color:var(--muted);font-size:14px;margin-bottom:17px}
-
-/* VALUES */
-.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.value{
-  padding:25px;border:1px solid var(--line);
-  background:rgba(255,255,255,.025);border-radius:15px;
-}
-.value h3{font-size:16px;margin-bottom:8px;color:var(--gold)}
-.value p{color:var(--muted);font-size:12px}
-
-/* CONTACT */
-.contact-box{
-  background:radial-gradient(circle at top right,rgba(54,229,245,.12),transparent 40%),linear-gradient(145deg,#131e34,#0d1425);
-  border:1px solid rgba(54,229,245,.2);
-  border-radius:25px;padding:clamp(25px,5vw,55px);
-}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.contact-info h2{font-size:35px;line-height:1.2;margin:12px 0}
-.contact-info p{color:var(--muted);font-size:13px;margin-bottom:22px}
-.contact-detail{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
-.contact-detail strong{color:var(--gold);display:block;font-size:11px;margin-bottom:4px}
-.contact-form{display:grid;gap:13px}
-.contact-form input,.contact-form textarea,.contact-form select{
-  width:100%;background:#0b1221;border:1px solid var(--line);
-  border-radius:9px;color:white;padding:14px;outline:none;font-size:13px;
-}
-.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:var(--cyan)}
-.contact-form textarea{min-height:120px;resize:vertical}
-.contact-form select option{background:#10172a}
-.contact-form button{width:100%}
-
-/* FOOTER */
-footer{padding:40px 0 25px;border-top:1px solid var(--line)}
-.footer-content{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
-footer p{color:var(--muted);font-size:11px}
-.footer-links{display:flex;flex-wrap:wrap;gap:18px;font-size:12px;color:var(--muted)}
-.footer-links a:hover{color:var(--cyan)}
-.footer-bottom{text-align:center;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
-
-/* WHATSAPP */
-.whatsapp{
-  position:fixed;right:20px;bottom:20px;z-index:90;
-  width:56px;height:56px;border-radius:50%;
-  background:#20c76b;color:white;display:grid;
-  place-items:center;font-size:27px;
-  width:60px;height:60px;
-  box-shadow:0 5px 25px rgba(32,199,107,.3);transition:.3s;
-}
-.whatsapp:hover{transform:scale(1.08)}
-
-/* RESPONSIVE */
-@media(max-width:900px){
-  .nav-links{
-    display:none;position:absolute;top:81px;left:0;right:0;
-    background:#0b1120;padding:25px;border-bottom:1px solid var(--line);
-    flex-direction:column;align-items:flex-start;
-  }
-  .nav-links.open{display:flex}
-  .menu-toggle{display:block}
-  .about-grid,.contact-grid{grid-template-columns:1fr}
-}
-@media(max-width:650px){
-  .hero{min-height:auto;padding:58px 0 55px}
-  .hero h1{letter-spacing:-1.5px}
-  section{padding:70px 0}
-  .services-grid,.values-grid{grid-template-columns:1fr}
-  .service-card{padding:25px}
-  .hero-bottom{gap:15px;margin-top:45px}
-  .navbar{min-height:72px}
-  .nav-links{top:71px}
-  .language{max-width:100px}
-  .footer-content{flex-direction:column;align-items:flex-start}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    scroll-behavior:auto!important;
-    transition:none!important;animation:none!important;
-  }
-}
-</style>
 </head>
 
 <body>
-<a class="skip-link" href="#main-content">Passer au contenu principal</a>
+<a class="skip-link" href="#main-content" id="skipLink">Passer au contenu principal</a>
 <div class="glow one"></div>
 <div class="glow two"></div>
 
@@ -370,13 +40,13 @@ HK<span class="crowned">ï<span>♛</span></span>ng ProNet
 <small>INNOVATION • EXCELLENCE</small>
 </a>
 
+<nav class="primary-nav" aria-label="Navigation principale">
 <ul class="nav-links" id="navLinks">
-<li><a href="#accueil">Accueil</a></li>
-<li><a href="#services">Services</a></li>
-<li><a href="#apropos">À propos</a></li>
-<li><a href="#valeurs">Nos valeurs</a></li>
+<li><a href="#accueil">Accueil</a></li><li><a href="#services">Services</a></li>
+<li><a href="#methode">Méthode</a></li><li><a href="#apropos">À propos</a></li>
+<li><a href="#valeurs">Nos valeurs</a></li><li><a href="#engagements">Engagements</a></li>
 <li><a href="#contact">Contact</a></li>
-</ul>
+</ul></nav>
 
 <div class="nav-actions">
 <select class="language" id="language" aria-label="Choisir une langue">
@@ -479,6 +149,19 @@ et professionnelles.
 </div>
 </section>
 
+
+<section id="methode"><div class="container">
+<div class="section-head"><div class="section-tag">Notre méthode</div>
+<h2>De la demande à la décision : une démarche lisible.</h2>
+<p>Nous clarifions le besoin, définissons les critères utiles et examinons les options disponibles. Toute comparaison dépend d'informations suffisantes et vérifiables.</p></div>
+<div class="method-grid">
+<article class="method-step"><span class="method-index">01</span><h3>Clarifier l'objectif</h3><p>Nous précisons le besoin, le contexte, les contraintes et le résultat attendu.</p></article>
+<article class="method-step"><span class="method-index">02</span><h3>Définir les critères</h3><p>Nous établissons les priorités : qualité, couverture, coût total et sécurité.</p></article>
+<article class="method-step"><span class="method-index">03</span><h3>Comparer les options</h3><p>Nous confrontons les offres lorsque des informations suffisantes, datées et vérifiables sont disponibles.</p></article>
+<article class="method-step"><span class="method-index">04</span><h3>Préparer la suite</h3><p>Nous clarifions le périmètre, les points à confirmer et les prochaines étapes.</p></article>
+</div><p class="method-note">Pas de classement artificiel : une recommandation n'est pertinente que si les informations sont suffisantes et vérifiables.</p>
+</div></section>
+
 <section id="apropos">
 <div class="container about-grid">
 <div class="about-panel">
@@ -520,6 +203,16 @@ et professionnelles.
 </div>
 </section>
 
+
+<section id="engagements"><div class="container">
+<div class="section-head"><div class="section-tag">Nos engagements</div>
+<h2>La confiance se construit par des pratiques claires.</h2>
+<p>Des règles simples pour protéger vos informations et éviter les promesses difficiles à vérifier.</p></div>
+<div class="trust-grid">
+<article class="trust-card"><h3>Confidentialité</h3><p>Nous demandons uniquement les informations utiles. Ne partagez jamais de mots de passe, codes de vérification ou données de paiement.</p></article>
+<article class="trust-card"><h3>Transparence</h3><p>Aucun tarif, classement ou niveau de qualité n'est présenté comme vérifié sans éléments suffisants.</p></article>
+<article class="trust-card"><h3>Contrôle de l'utilisateur</h3><p>Le message WhatsApp est préparé, pas envoyé automatiquement : vous pouvez le relire et le modifier avant l'envoi.</p></article>
+</div></div></section>
 <section id="contact">
 <div class="container">
 <div class="contact-box">
@@ -539,20 +232,29 @@ et professionnelles.
 </div>
 <div class="contact-detail">
 <strong>DISPONIBILITÉ</strong>
-Sur demande et selon les projets
+<span class="availability-copy">Sur demande et selon les projets</span>
 </div>
 </div>
 
-<form class="contact-form" id="contactForm">
-<input type="text" id="name" placeholder="Votre nom ou organisation" required maxlength="100" autocomplete="name">
-<input type="email" id="email" placeholder="Votre adresse e-mail" required maxlength="150" autocomplete="email">
-<select id="requestType" required><option value="">Nature de votre demande</option><option value="information">Demande d'information</option><option value="quote">Demande de devis</option><option value="collaboration">Collaboration</option><option value="partnership">Partenariat</option></select>
-<select id="subject" required><option value="">Domaine qui vous intéresse</option><option>Technologie & Digital</option><option>Communication & Médias</option><option>Design & Créativité</option><option>Business & Services</option><option>Autre demande</option></select>
-<select id="timeline"><option value="">Délai envisagé (facultatif)</option><option value="urgent">Dès que possible</option><option value="2weeks">Dans les deux semaines</option><option value="1month">Dans le mois</option><option value="1to3months">Dans 1 à 3 mois</option><option value="flexible">Flexible / À définir</option></select>
-<select id="budget"><option value="">Budget indicatif (facultatif)</option><option value="under100">Moins de 100 USD</option><option value="100to500">100 à 500 USD</option><option value="500to1000">500 à 1 000 USD</option><option value="1000to5000">1 000 à 5 000 USD</option><option value="over5000">Plus de 5 000 USD</option><option value="tbd">À définir / Besoin de conseil</option></select>
-<textarea id="message" placeholder="Décrivez brièvement votre projet..." required maxlength="2000"></textarea>
-<button type="submit" class="btn btn-primary">Envoyer ma demande via WhatsApp →</button>
-<p style="font-size:10px;color:#a7b0c5;">Vos informations servent à préparer votre message WhatsApp. Aucun compte ni paiement n'est nécessaire. Les champs délai et budget sont facultatifs.</p>
+<form class="contact-form" id="contactForm" aria-describedby="privacyNotice">
+<label class="sr-only" for="name">Votre nom ou organisation</label>
+<input type="text" id="name" name="name" placeholder="Votre nom ou organisation" required maxlength="100" autocomplete="name">
+<label class="sr-only" for="email">Votre adresse e-mail (facultatif)</label>
+<input type="email" id="email" name="email" placeholder="Votre adresse e-mail (facultatif)" maxlength="254" autocomplete="email">
+<label class="sr-only" for="requestType">Nature de votre demande</label>
+<select id="requestType" name="requestType" required><option value="">Nature de votre demande</option><option value="information">Demande d'information</option><option value="quote">Demande de devis</option><option value="collaboration">Collaboration</option><option value="partnership">Partenariat</option></select>
+<label class="sr-only" for="subject">Domaine qui vous intéresse</label>
+<select id="subject" name="subject" required><option value="">Domaine qui vous intéresse</option><option>Technologie & Digital</option><option>Communication & Médias</option><option>Design & Créativité</option><option>Business & Services</option><option>Autre demande</option></select>
+<label class="sr-only" for="timeline">Délai envisagé (facultatif)</label>
+<select id="timeline" name="timeline"><option value="">Délai envisagé (facultatif)</option><option value="urgent">Dès que possible</option><option value="2weeks">Dans les deux semaines</option><option value="1month">Dans le mois</option><option value="1to3months">Dans 1 à 3 mois</option><option value="flexible">Flexible / À définir</option></select>
+<label class="sr-only" for="budget">Budget indicatif (facultatif)</label>
+<select id="budget" name="budget"><option value="">Budget indicatif (facultatif)</option><option value="under100">Moins de 100 USD</option><option value="100to500">100 à 500 USD</option><option value="500to1000">500 à 1 000 USD</option><option value="1000to5000">1 000 à 5 000 USD</option><option value="over5000">Plus de 5 000 USD</option><option value="tbd">À définir / Besoin de conseil</option></select>
+<label class="sr-only" for="message">Décrivez brièvement votre projet</label>
+<textarea id="message" name="message" placeholder="Décrivez brièvement votre projet..." required maxlength="2000"></textarea>
+<p class="privacy-note" id="privacyNotice">Le site ne stocke pas votre demande. Un message prérempli s'ouvrira dans WhatsApp ; vous pourrez le relire et le modifier avant de l'envoyer. Les champs délai, budget et e-mail sont facultatifs.</p>
+<label class="form-consent" for="privacyConsent"><input type="checkbox" id="privacyConsent" name="privacyConsent" required><span><span id="consentText">J'accepte d'ouvrir WhatsApp avec les informations saisies afin de les vérifier avant de les envoyer à HKïng ProNet.</span> <a href="privacy.html" id="consentLink" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a></span></label>
+<button type="submit" class="btn btn-primary">Préparer ma demande sur WhatsApp →</button>
+<p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
 </form>
 
 </div>
@@ -574,10 +276,13 @@ HK<span class="crowned">ï<span>♛</span></span>ng ProNet
 <a href="#services">Services</a>
 <a href="#apropos">À propos</a>
 <a href="#contact">Contact</a>
+<a href="#engagements">Engagements</a>
+<a href="privacy.html">Confidentialité</a>
+<a href="terms.html">Conditions</a>
 </div>
 </div>
 <div class="footer-bottom">
-<p>© <span id="year"></span> HKïng ProNet. Tous droits réservés.</p>
+<p>© <span id="year"></span> HKïng ProNet. <span id="rightsText">Tous droits réservés.</span></p>
 <p>Connecter les idées. Concevoir l'avenir.</p>
 </div>
 </div>
@@ -593,298 +298,7 @@ aria-label="Contacter HKïng ProNet sur WhatsApp" title="Contacter HKïng ProNet
 <path d="M8.3 7.8c.3-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4 0 .6l-.6.8c-.2.2-.2.4 0 .6.5.9 1.3 1.6 2.2 2.1.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .4-.2 1.2-.7 1.6-.5.5-1.2.7-1.8.6-1.1-.2-2.5-.8-3.9-2.1-1.2-1.1-2-2.5-2.2-3.6-.2-.8 0-1.7.5-2.5Z" fill="currentColor"/>
 </svg></a>
 
-<script>
-"use strict";
-
-// MENU MOBILE
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-function updateMenuLabel() {
-  const lang = document.documentElement.lang === "en" ? "en" : "fr";
-  const opened = navLinks.classList.contains("open");
-  const label = lang === "en"
-    ? (opened ? "Close menu" : "Open menu")
-    : (opened ? "Fermer le menu" : "Ouvrir le menu");
-  menuToggle.setAttribute("aria-label", label);
-  menuToggle.setAttribute("title", label);
-}
-
-function setMenuOpen(opened) {
-  navLinks.classList.toggle("open", opened);
-  menuToggle.setAttribute("aria-expanded", String(opened));
-  updateMenuLabel();
-}
-
-menuToggle.addEventListener("click", () => setMenuOpen(!navLinks.classList.contains("open")));
-document.querySelectorAll(".nav-links a").forEach(link => link.addEventListener("click", () => setMenuOpen(false)));
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && navLinks.classList.contains("open")) {
-    setMenuOpen(false);
-    menuToggle.focus();
-  }
-});
-
-document.addEventListener("click", event => {
-  if (navLinks.classList.contains("open") && !navLinks.contains(event.target) && !menuToggle.contains(event.target)) {
-    setMenuOpen(false);
-  }
-});
-
-// LANGUES OFFICIELLES : FRANÇAIS / ENGLISH
-const languageSelector = document.getElementById("language");
-languageSelector.innerHTML = '<option value="fr">Français</option><option value="en">English</option>';
-languageSelector.addEventListener("change", () => applyLanguage(languageSelector.value));
-
-// Générateur centralisé : garantit des retours à la ligne réels dans WhatsApp.
-function buildWhatsAppUrl(lines) {
-  const message = lines
-    .map(line => String(line ?? "").replace(/\r\n?/g, "\n").trim())
-    .join("\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-  return "https://wa.me/243839111911?text=" + encodeURIComponent(message);
-}
-
-// FORMULAIRE WHATSAPP — MESSAGE DANS LA LANGUE ACTIVE
-document.getElementById("contactForm")
-.addEventListener("submit", function(event) {
-  event.preventDefault();
-  const lang = document.documentElement.lang === "en" ? "en" : "fr";
-  const t = copy[lang];
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const requestType = document.getElementById("requestType");
-  const subject = document.getElementById("subject");
-  const timeline = document.getElementById("timeline");
-  const budget = document.getElementById("budget");
-  const message = document.getElementById("message").value.trim();
-  if (!name || !email || !requestType.value || !subject.value || !message) { alert(t.required); return; }
-  const url = buildWhatsAppUrl([t.greeting,"",t.name+" : "+name,t.email+" : "+email,t.requestType+" : "+requestType.options[requestType.selectedIndex].text,t.area+" : "+subject.options[subject.selectedIndex].text,t.timeline+" : "+(timeline.value?timeline.options[timeline.selectedIndex].text:t.notSpecified),t.budget+" : "+(budget.value?budget.options[budget.selectedIndex].text:t.notSpecified),t.project+" : "+message]);
-  window.open(url, "_blank", "noopener,noreferrer");
-});
-
-// HKÏNG PRONET — INTERACTION DES SERVICES
-document.querySelectorAll(".service-card").forEach((card, index) => {
-  const titles = [
-    "Technologie & Digital",
-    "Communication & Médias",
-    "Design & Créativité",
-    "Business & Services"
-  ];
-
-  const title = card.querySelector("h3");
-  const list = card.querySelector("ul");
-
-  if (!title || !list) return;
-
-  // Bouton de découverte
-  const toggle = document.createElement("button");
-  toggle.type = "button";
-  toggle.className = "service-toggle";
-  toggle.textContent = "Découvrir les prestations";
-  toggle.setAttribute("aria-expanded", "false");
-
-  // Zone de détails
-  const details = document.createElement("div");
-  details.className = "service-details";
-  details.id = "serviceDetails" + (index + 1);
-  details.hidden = true;
-  toggle.setAttribute("aria-controls", details.id);
-
-  const heading = document.createElement("h4");
-  heading.id = "serviceDetailsHeading" + (index + 1);
-  heading.textContent = "Comment pouvons-nous vous accompagner ?";
-  details.setAttribute("aria-labelledby", heading.id);
-  details.appendChild(heading);
-
-  // Préparation des demandes WhatsApp
-  list.querySelectorAll("li").forEach(item => {
-    const serviceName = item.textContent.trim();
-
-    const serviceRow = document.createElement("div");
-    serviceRow.className = "service-detail-item";
-
-    const serviceText = document.createElement("p");
-    serviceText.textContent = serviceName;
-
-    const request = document.createElement("a");
-    request.className = "service-request";
-    request.textContent = "Demander ce service";
-    request.href =
-      "https://wa.me/243839111911?text=" +
-      encodeURIComponent(
-        "Bonjour HKïng ProNet,\n\nJe souhaite obtenir des informations sur le service suivant :\n" +
-        "Catégorie : " + titles[index] + "\n" +
-        "Service : " + serviceName +
-        "\n\nMerci de me contacter."
-      );
-    request.target = "_blank";
-    request.rel = "noopener noreferrer";
-
-    serviceRow.appendChild(serviceText);
-    serviceRow.appendChild(request);
-    details.appendChild(serviceRow);
-  });
-
-  toggle.addEventListener("click", () => {
-    const willOpen = details.hidden;
-
-    // Fermer les autres catégories
-    document.querySelectorAll(".service-details").forEach(panel => {
-      panel.hidden = true;
-    });
-
-    document.querySelectorAll(".service-toggle").forEach(button => {
-      button.setAttribute("aria-expanded", "false");
-      button.textContent = "Découvrir les prestations";
-    });
-
-    details.hidden = !willOpen;
-    toggle.setAttribute("aria-expanded", String(willOpen));
-    toggle.textContent = willOpen
-      ? "Fermer les prestations"
-      : "Découvrir les prestations";
-  });
-
-  list.hidden = true;
-  card.appendChild(toggle);
-  card.appendChild(details);
-});
-  
-
-const copy = {
-fr: {
-nav:["Accueil","Services","À propos","Nos valeurs","Contact"],
-eyebrow:"L'innovation au service de vos ambitions",
-hero:"Connecter les idées.<br><span>Concevoir l'avenir.</span>",
-heroText:"HKïng ProNet accompagne les particuliers, entrepreneurs, entreprises, organisations et institutions à travers des solutions technologiques, numériques, créatives et professionnelles.",
-heroButtons:["Découvrir nos services →","Démarrer un projet"],
-stats:["<strong>01</strong> Technologie","<strong>02</strong> Créativité","<strong>03</strong> Communication","<strong>04</strong> Business"],
-serviceTag:"Nos domaines d'expertise",
-serviceTitle:"Des solutions pensées pour faire progresser vos projets.",
-serviceIntro:"Une approche transversale qui associe technologie, communication, créativité et accompagnement professionnel.",
-names:["Technologie & Digital","Communication & Médias","Design & Créativité","Business & Services"],
-descriptions:["Des outils numériques adaptés aux besoins des particuliers et des structures professionnelles.","Des stratégies et supports pour renforcer votre présence et transmettre efficacement vos messages.","Une identité visuelle cohérente pour donner une dimension distinctive à vos projets et à votre marque.","Des solutions d'accompagnement pour structurer, présenter et développer vos initiatives."],
-items:[
-["Création et développement de sites web","Solutions informatiques et digitales","Assistance et accompagnement informatique","Automatisation et outils de productivité","Conseil en transformation numérique"],
-["Communication institutionnelle","Gestion et stratégie des réseaux sociaux","Création de contenus numériques","Rédaction professionnelle","Production et valorisation médiatique"],
-["Identité visuelle et conception graphique","Création de logos et supports visuels","Design publicitaire et promotionnel","Présentations professionnelles","Création de supports numériques"],
-["Accompagnement de projets","Conseil et organisation professionnelle","Documents et présentations d'entreprise","Solutions de visibilité commerciale","Collaboration et mise en relation"]],
-discover:"Découvrir les prestations",close:"Fermer les prestations",details:"Comment pouvons-nous vous accompagner ?",request:"Demander ce service",
-aboutTag:"Qui sommes-nous ?",aboutTitle:"Une vision moderne, une ambition sans frontières.",
-aboutPanel:"Une vision : rendre les possibilités du numérique accessibles et utiles aux ambitions professionnelles.",
-about:["HKïng ProNet est une marque orientée vers les solutions numériques, technologiques, créatives et professionnelles.","Notre approche repose sur l'écoute, l'analyse des besoins, la conception de solutions adaptées et la recherche constante de qualité.","Nous souhaitons contribuer à la modernisation des pratiques, à la valorisation des initiatives et à la création de nouvelles opportunités."],
-aboutButton:"Parlons de votre projet →",valuesTag:"Notre engagement",valuesTitle:"Les principes qui orientent notre travail.",
-values:[["Innovation","Explorer des approches modernes pour répondre aux défis d'aujourd'hui et de demain."],["Professionnalisme","Privilégier la rigueur, la qualité et le respect des engagements définis avec chaque client."],["Accessibilité","Concevoir des solutions compréhensibles, adaptées aux besoins et aux moyens disponibles."]],
-contactTag:"Entrons en contact",contactTitle:"Votre prochaine idée mérite une solution.",contactIntro:"Présentez-nous votre besoin. Nous pourrons échanger sur votre projet et étudier les possibilités de collaboration.",
-contactLabels:["WHATSAPP PROFESSIONNEL","COURRIER ÉLECTRONIQUE","DISPONIBILITÉ"],availability:"Sur demande et selon les projets",
-form:["Votre nom ou organisation","Votre adresse e-mail","Décrivez brièvement votre projet...","Envoyer ma demande via WhatsApp →","Vos informations servent à préparer votre message WhatsApp. Aucun compte ni paiement n'est nécessaire. Les champs délai et budget sont facultatifs."],
-requestTypes:["Nature de votre demande","Demande d'information","Demande de devis","Collaboration","Partenariat"],
-options:["Domaine qui vous intéresse","Technologie & Digital","Communication & Médias","Design & Créativité","Business & Services","Autre demande"],
-timelines:["Délai envisagé (facultatif)","Dès que possible","Dans les deux semaines","Dans le mois","Dans 1 à 3 mois","Flexible / À définir"],
-budgets:["Budget indicatif (facultatif)","Moins de 100 USD","100 à 500 USD","500 à 1 000 USD","1 000 à 5 000 USD","Plus de 5 000 USD","À définir / Besoin de conseil"],
-footer:["Accueil","Services","À propos","Contact"],rights:"Tous droits réservés.",
-greeting:"Bonjour HKïng ProNet,",name:"Nom",email:"E-mail",requestType:"Type de demande",area:"Domaine",timeline:"Délai souhaité",budget:"Budget indicatif",notSpecified:"Non précisé",project:"Projet",required:"Veuillez compléter les champs obligatoires."
-},
-en: {
-nav:["Home","Services","About","Our values","Contact"],
-eyebrow:"Innovation serving your ambitions",
-hero:"Connect ideas.<br><span>Shape the future.</span>",
-heroText:"HKïng ProNet supports individuals, entrepreneurs, businesses, organizations and institutions through technological, digital, creative and professional solutions.",
-heroButtons:["Explore our services →","Start a project"],
-stats:["<strong>01</strong> Technology","<strong>02</strong> Creativity","<strong>03</strong> Communication","<strong>04</strong> Business"],
-serviceTag:"Our areas of expertise",
-serviceTitle:"Solutions designed to move your projects forward.",
-serviceIntro:"A cross-disciplinary approach combining technology, communication, creativity and professional support.",
-names:["Technology & Digital","Communication & Media","Design & Creativity","Business & Services"],
-descriptions:["Digital tools tailored to the needs of individuals and professional organizations.","Strategies and communication materials to strengthen your presence and deliver your message effectively.","A consistent visual identity that gives your projects and brand a distinctive character.","Support solutions to structure, present and develop your initiatives."],
-items:[
-["Website design and development","IT and digital solutions","IT assistance and support","Automation and productivity tools","Digital transformation consulting"],
-["Institutional communication","Social media management and strategy","Digital content creation","Professional writing","Media production and promotion"],
-["Visual identity and graphic design","Logo and visual material creation","Advertising and promotional design","Professional presentations","Digital media creation"],
-["Project support","Professional consulting and organization","Business documents and presentations","Commercial visibility solutions","Collaboration and networking"]],
-discover:"Explore services",close:"Close services",details:"How can we support you?",request:"Request this service",
-aboutTag:"Who are we?",aboutTitle:"A modern vision, a borderless ambition.",
-aboutPanel:"A vision: making the possibilities of digital technology accessible and useful to professional ambitions.",
-about:["HKïng ProNet is a brand focused on digital, technological, creative and professional solutions.","Our approach is based on listening, needs analysis, designing tailored solutions and continuously pursuing quality.","We aim to contribute to modern practices, showcase initiatives and create new opportunities."],
-aboutButton:"Let's discuss your project →",valuesTag:"Our commitment",valuesTitle:"The principles that guide our work.",
-values:[["Innovation","Explore modern approaches to meet today's and tomorrow's challenges."],["Professionalism","Prioritize rigor, quality and respect for commitments made with every client."],["Accessibility","Design clear solutions adapted to needs and available resources."]],
-contactTag:"Get in touch",contactTitle:"Your next idea deserves a solution.",contactIntro:"Tell us what you need. We can discuss your project and explore opportunities for collaboration.",
-contactLabels:["PROFESSIONAL WHATSAPP","EMAIL","AVAILABILITY"],availability:"Upon request and depending on the project",
-form:["Your name or organization","Your email address","Briefly describe your project...","Send my request via WhatsApp →","Your details are used to prepare your WhatsApp message. No account or payment is required. Timeline and budget are optional."],
-requestTypes:["Type of enquiry","Request for information","Request a quote","Collaboration","Partnership"],
-options:["Select an area of interest","Technology & Digital","Communication & Media","Design & Creativity","Business & Services","Other enquiry"],
-timelines:["Expected timeline (optional)","As soon as possible","Within two weeks","Within one month","Within 1 to 3 months","Flexible / To be discussed"],
-budgets:["Indicative budget (optional)","Under USD 100","USD 100–500","USD 500–1,000","USD 1,000–5,000","Over USD 5,000","To be discussed / Need guidance"],
-footer:["Home","Services","About","Contact"],rights:"All rights reserved.",
-greeting:"Hello HKïng ProNet,",name:"Name",email:"Email",requestType:"Enquiry type",area:"Area",timeline:"Expected timeline",budget:"Indicative budget",notSpecified:"Not specified",project:"Project",required:"Please complete all required fields."
-}
-};
-
-function applyLanguage(language) {
- const lang=language==="en"?"en":"fr", t=copy[lang];
- document.documentElement.lang=lang;
- languageSelector.value=lang;
- languageSelector.setAttribute("aria-label",lang==="en"?"Choose a language":"Choisir une langue");
- updateMenuLabel();
- const put=(selector,value,html=false)=>{const el=document.querySelector(selector);if(el){if(html)el.innerHTML=value;else el.textContent=value;}};
- document.querySelectorAll("#navLinks a").forEach((el,i)=>{if(t.nav[i])el.textContent=t.nav[i];});
- put(".hero .eyebrow",t.eyebrow);put(".hero h1",t.hero,true);put(".hero-content > p",t.heroText);
- document.querySelectorAll(".hero-buttons a").forEach((el,i)=>{if(t.heroButtons[i])el.textContent=t.heroButtons[i];});
- document.querySelectorAll(".hero-bottom span").forEach((el,i)=>{if(t.stats[i])el.innerHTML=t.stats[i];});
- put("#services .section-tag",t.serviceTag);put("#services .section-head h2",t.serviceTitle);put("#services .section-head p",t.serviceIntro);
- document.querySelectorAll(".service-card").forEach((card,i)=>{
-  const h=card.querySelector("h3"),p=card.querySelector("p");if(h)h.textContent=t.names[i];if(p)p.textContent=t.descriptions[i];
-  card.querySelectorAll("ul li").forEach((li,j)=>{if(t.items[i][j])li.textContent=t.items[i][j];});
-  const toggle=card.querySelector(".service-toggle");if(toggle)toggle.textContent=toggle.getAttribute("aria-expanded")==="true"?t.close:t.discover;
-  const panel=card.querySelector(".service-details");if(panel){
-   const heading=panel.querySelector("h4");if(heading)heading.textContent=t.details;
-   panel.querySelectorAll(".service-detail-item").forEach((row,j)=>{
-    const p=row.querySelector("p"),a=row.querySelector("a"),service=t.items[i][j]||"";
-    if(p)p.textContent=service;if(a){a.textContent=t.request;a.href=buildWhatsAppUrl([t.greeting,"",lang==="en"?"I would like information about this service:":"Je souhaite obtenir des informations sur le service suivant :",(lang==="en"?"Category: ":"Catégorie : ")+t.names[i],(lang==="en"?"Service: ":"Service : ")+service]);}
-   });
-  }
- });
- put(".about-panel p",t.aboutPanel);put(".about-copy .section-tag",t.aboutTag);put(".about-copy h2",t.aboutTitle);
- document.querySelectorAll(".about-copy > p").forEach((el,i)=>{if(t.about[i])el.textContent=t.about[i];});put(".about-copy .btn",t.aboutButton);
- put("#valeurs .section-tag",t.valuesTag);put("#valeurs .section-head h2",t.valuesTitle);
- document.querySelectorAll(".values-grid .value").forEach((el,i)=>{const h=el.querySelector("h3"),p=el.querySelector("p");if(h)h.textContent=t.values[i][0];if(p)p.textContent=t.values[i][1];});
- put(".contact-info .section-tag",t.contactTag);put(".contact-info h2",t.contactTitle);put(".contact-info > p",t.contactIntro);
- document.querySelectorAll(".contact-detail").forEach((el,i)=>{const strong=el.querySelector("strong");if(strong)strong.textContent=t.contactLabels[i];if(i===2&&strong&&strong.nextSibling)strong.nextSibling.textContent="\n"+t.availability+"\n";});
- const form=document.getElementById("contactForm");
- if(form){
-  ["#name","#email"].forEach((selector,i)=>{const el=form.querySelector(selector);if(el){el.placeholder=t.form[i];el.setAttribute("aria-label",t.form[i]);}});
-  const messageField=form.querySelector("#message");if(messageField){messageField.placeholder=t.form[2];messageField.setAttribute("aria-label",t.form[2]);}
-  const translateOptions=(selector,options)=>form.querySelectorAll(selector+" option").forEach((el,i)=>{if(options[i])el.textContent=options[i];});
-  translateOptions("#requestType",t.requestTypes);translateOptions("#subject",t.options);translateOptions("#timeline",t.timelines);translateOptions("#budget",t.budgets);
-  const labels={"#requestType":t.requestTypes[0],"#subject":t.options[0],"#timeline":t.timelines[0],"#budget":t.budgets[0]};
-  Object.entries(labels).forEach(([selector,label])=>{const el=form.querySelector(selector);if(el)el.setAttribute("aria-label",label);});
-  const submit=form.querySelector("button[type=submit]");if(submit)submit.textContent=t.form[3];
-  const note=form.querySelector("button + p");if(note)note.textContent=t.form[4];
- }
- document.querySelectorAll(".footer-links a").forEach((el,i)=>{if(t.footer[i])el.textContent=t.footer[i];});
- const footer=document.querySelector(".footer-bottom p");if(footer)footer.innerHTML="© <span id='year'>"+new Date().getFullYear()+"</span> HKïng ProNet. "+t.rights;
- document.title="HKïng ProNet | "+(lang==="fr"?"Innovation, Technologie & Solutions":"Innovation, Technology & Solutions");
- const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=lang==="fr"?"HKïng ProNet : solutions technologiques, digitales, communication, design et services professionnels.":"HKïng ProNet: technology, digital, communication, design and professional solutions.";
- try{localStorage.setItem("hking-pronet-language",lang);}catch(error){}
-}
-function initialLanguage(){
- try{const saved=localStorage.getItem("hking-pronet-language");if(saved==="fr"||saved==="en")return saved;}catch(error){}
- const preferences=[...(navigator.languages||[]),navigator.language||"fr"];
- for(const preference of preferences){
-  const locale=String(preference).toLowerCase();
-  if(locale.startsWith("en"))return "en";
-  if(locale.startsWith("fr"))return "fr";
- }
- return "fr";
-}
-
-// ANNÉE AUTOMATIQUE
-document.getElementById("year").textContent = new Date().getFullYear();
-applyLanguage(initialLanguage());
-</script>
+<script src="assets/js/app.js" defer></script>
 
 </body>
 </html>
