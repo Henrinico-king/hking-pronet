@@ -321,6 +321,7 @@ footer p{color:var(--muted);font-size:11px}
   width:56px;height:56px;border-radius:50%;
   background:#20c76b;color:white;display:grid;
   place-items:center;font-size:27px;
+  width:60px;height:60px;
   box-shadow:0 5px 25px rgba(32,199,107,.3);transition:.3s;
 }
 .whatsapp:hover{transform:scale(1.08)}
@@ -337,12 +338,12 @@ footer p{color:var(--muted);font-size:11px}
   .about-grid,.contact-grid{grid-template-columns:1fr}
 }
 @media(max-width:650px){
-  .hero{min-height:auto;padding:85px 0 65px}
+  .hero{min-height:auto;padding:58px 0 55px}
   .hero h1{letter-spacing:-1.5px}
   section{padding:70px 0}
   .services-grid,.values-grid{grid-template-columns:1fr}
   .service-card{padding:25px}
-  .hero-bottom{gap:15px}
+  .hero-bottom{gap:15px;margin-top:45px}
   .navbar{min-height:72px}
   .nav-links{top:71px}
   .language{max-width:100px}
@@ -381,35 +382,6 @@ HK<span class="crowned">ï<span>♛</span></span>ng ProNet
 <select class="language" id="language" aria-label="Choisir une langue">
 <option value="fr">Français</option>
 <option value="en">English</option>
-<option value="zh-CN">中文</option>
-<option value="hi">हिन्दी</option>
-<option value="es">Español</option>
-<option value="fr">Français</option>
-<option value="ar">العربية</option>
-<option value="bn">বাংলা</option>
-<option value="pt">Português</option>
-<option value="ru">Русский</option>
-<option value="ur">اردو</option>
-<option value="id">Bahasa Indonesia</option>
-<option value="de">Deutsch</option>
-<option value="ja">日本語</option>
-<option value="pa">ਪੰਜਾਬੀ</option>
-<option value="mr">मराठी</option>
-<option value="te">తెలుగు</option>
-<option value="tr">Türkçe</option>
-<option value="ta">தமிழ்</option>
-<option value="vi">Tiếng Việt</option>
-<option value="ko">한국어</option>
-<option value="it">Italiano</option>
-<option value="th">ไทย</option>
-<option value="gu">ગુજરાતી</option>
-<option value="fa">فارسی</option>
-<option value="pl">Polski</option>
-<option value="uk">Українська</option>
-<option value="ms">Bahasa Melayu</option>
-<option value="sw">Kiswahili</option>
-<option value="ha">Hausa</option>
-<option value="yo">Yorùbá</option>
 </select>
 <button type="button" class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button>
 </div>
@@ -623,7 +595,11 @@ HK<span class="crowned">ï<span>♛</span></span>ng ProNet
 href="https://wa.me/243839111911"
 target="_blank"
 rel="noopener noreferrer"
-aria-label="Contacter HKïng ProNet sur WhatsApp">◉</a>
+aria-label="Contacter HKïng ProNet sur WhatsApp" title="Contacter HKïng ProNet sur WhatsApp">
+<svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true" focusable="false">
+<path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.5 20l1.1-4.4a8.2 8.2 0 1 1 15.6-3.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M8.3 7.8c.3-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4 0 .6l-.6.8c-.2.2-.2.4 0 .6.5.9 1.3 1.6 2.2 2.1.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .4-.2 1.2-.7 1.6-.5.5-1.2.7-1.8.6-1.1-.2-2.5-.8-3.9-2.1-1.2-1.1-2-2.5-2.2-3.6-.2-.8 0-1.7.5-2.5Z" fill="currentColor"/>
+</svg></a>
 
 <script>
 "use strict";
