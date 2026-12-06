@@ -669,14 +669,6 @@ document.getElementById("contactForm")
     return;
   }
 
-  const body = [
-    t.greeting,
-    "",
-    t.name + " : " + name,
-    t.email + " : " + email,
-    t.area + " : " + subject,
-    t.project + " : " + message
-  ].join("\n");
 
   const url = buildWhatsAppUrl([t.greeting, "", t.name + " : " + name, t.email + " : " + email, t.area + " : " + subject, t.project + " : " + message]);
   window.open(url, "_blank", "noopener,noreferrer");
@@ -854,7 +846,7 @@ function applyLanguage(language) {
    const heading=panel.querySelector("h4");if(heading)heading.textContent=t.details;
    panel.querySelectorAll(".service-detail-item").forEach((row,j)=>{
     const p=row.querySelector("p"),a=row.querySelector("a"),service=t.items[i][j]||"";
-    if(p)p.textContent=service;if(a){a.textContent=t.request;a.href=buildWhatsAppUrl([t.greeting,"",lang==="en"?"I would like information about this service:":"Je souhaite obtenir des informations sur le service suivant :",(lang==="en"?"Category: ":"Catégorie : ")+t.names[i],(lang==="en"?"Service: ":"Service : ")+service])}
+    if(p)p.textContent=service;if(a){a.textContent=t.request;a.href=buildWhatsAppUrl([t.greeting,"",lang==="en"?"I would like information about this service:":"Je souhaite obtenir des informations sur le service suivant :",(lang==="en"?"Category: ":"Catégorie : ")+t.names[i],(lang==="en"?"Service: ":"Service : ")+service]);}
    });
   }
  });
