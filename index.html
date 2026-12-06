@@ -364,7 +364,7 @@ HK<span class="crowned">ï<span>♛</span></span>ng ProNet
 
 <div class="nav-actions">
 <select class="language" id="language" aria-label="Choisir une langue">
-<option value="">🌐 Langues</option>
+<option value="fr">Français</option>
 <option value="en">English</option>
 <option value="zh-CN">中文</option>
 <option value="hi">हिन्दी</option>
@@ -629,24 +629,10 @@ document.querySelectorAll(".nav-links a").forEach(link => {
   });
 });
 
-// LANGUES : 30 OPTIONS
+// LANGUES OFFICIELLES : FRANÇAIS / ENGLISH
 const languageSelector = document.getElementById("language");
-
-languageSelector.addEventListener("change", function() {
-  const lang = this.value;
-  if (!lang) return;
-
-  if (lang === "fr") {
-    window.location.href = window.location.href.split("?")[0];
-    return;
-  }
-
-  const translation = new URL("https://translate.google.com/translate");
-  translation.searchParams.set("sl", "fr");
-  translation.searchParams.set("tl", lang);
-  translation.searchParams.set("u", window.location.href);
-  window.location.href = translation.href;
-});
+languageSelector.innerHTML = '<option value="fr">Français</option><option value="en">English</option>';
+languageSelector.addEventListener("change", () => applyLanguage(languageSelector.value));
 
 // FORMULAIRE WHATSAPP
 document.getElementById("contactForm")
@@ -758,9 +744,119 @@ document.querySelectorAll(".service-card").forEach((card, index) => {
   card.appendChild(details);
 });
   
+
+const copy = {
+fr: {
+nav:["Accueil","Services","À propos","Nos valeurs","Contact"],
+eyebrow:"L'innovation au service de vos ambitions",
+hero:"Connecter les idées.<br><span>Concevoir l'avenir.</span>",
+heroText:"HKïng ProNet accompagne les particuliers, entrepreneurs, entreprises, organisations et institutions à travers des solutions technologiques, numériques, créatives et professionnelles.",
+heroButtons:["Découvrir nos services →","Démarrer un projet"],
+stats:["<strong>01</strong> Technologie","<strong>02</strong> Créativité","<strong>03</strong> Communication","<strong>04</strong> Business"],
+serviceTag:"Nos domaines d'expertise",
+serviceTitle:"Des solutions pensées pour faire progresser vos projets.",
+serviceIntro:"Une approche transversale qui associe technologie, communication, créativité et accompagnement professionnel.",
+names:["Technologie & Digital","Communication & Médias","Design & Créativité","Business & Services"],
+descriptions:["Des outils numériques adaptés aux besoins des particuliers et des structures professionnelles.","Des stratégies et supports pour renforcer votre présence et transmettre efficacement vos messages.","Une identité visuelle cohérente pour donner une dimension distinctive à vos projets et à votre marque.","Des solutions d'accompagnement pour structurer, présenter et développer vos initiatives."],
+items:[
+["Création et développement de sites web","Solutions informatiques et digitales","Assistance et accompagnement informatique","Automatisation et outils de productivité","Conseil en transformation numérique"],
+["Communication institutionnelle","Gestion et stratégie des réseaux sociaux","Création de contenus numériques","Rédaction professionnelle","Production et valorisation médiatique"],
+["Identité visuelle et conception graphique","Création de logos et supports visuels","Design publicitaire et promotionnel","Présentations professionnelles","Création de supports numériques"],
+["Accompagnement de projets","Conseil et organisation professionnelle","Documents et présentations d'entreprise","Solutions de visibilité commerciale","Collaboration et mise en relation"]],
+discover:"Découvrir les prestations",close:"Fermer les prestations",details:"Comment pouvons-nous vous accompagner ?",request:"Demander ce service",
+aboutTag:"Qui sommes-nous ?",aboutTitle:"Une vision moderne, une ambition sans frontières.",
+aboutPanel:"Une vision : rendre les possibilités du numérique accessibles et utiles aux ambitions professionnelles.",
+about:["HKïng ProNet est une marque orientée vers les solutions numériques, technologiques, créatives et professionnelles.","Notre approche repose sur l'écoute, l'analyse des besoins, la conception de solutions adaptées et la recherche constante de qualité.","Nous souhaitons contribuer à la modernisation des pratiques, à la valorisation des initiatives et à la création de nouvelles opportunités."],
+aboutButton:"Parlons de votre projet →",valuesTag:"Notre engagement",valuesTitle:"Les principes qui orientent notre travail.",
+values:[["Innovation","Explorer des approches modernes pour répondre aux défis d'aujourd'hui et de demain."],["Professionnalisme","Privilégier la rigueur, la qualité et le respect des engagements définis avec chaque client."],["Accessibilité","Concevoir des solutions compréhensibles, adaptées aux besoins et aux moyens disponibles."]],
+contactTag:"Entrons en contact",contactTitle:"Votre prochaine idée mérite une solution.",contactIntro:"Présentez-nous votre besoin. Nous pourrons échanger sur votre projet et étudier les possibilités de collaboration.",
+contactLabels:["WHATSAPP PROFESSIONNEL","COURRIER ÉLECTRONIQUE","DISPONIBILITÉ"],availability:"Sur demande et selon les projets",
+form:["Votre nom ou organisation","Votre adresse e-mail","Domaine qui vous intéresse","Décrivez brièvement votre projet...","Envoyer ma demande via WhatsApp →","Vos informations seront utilisées pour préparer votre message WhatsApp. Aucun compte ni paiement n'est nécessaire."],
+options:["Domaine qui vous intéresse","Technologie & Digital","Communication & Médias","Design & Créativité","Business & Services","Partenariat / Collaboration","Autre demande"],
+footer:["Accueil","Services","À propos","Contact"],rights:"Tous droits réservés.",
+greeting:"Bonjour HKïng ProNet,",name:"Nom",email:"E-mail",area:"Domaine",project:"Projet",required:"Veuillez compléter tous les champs."
+},
+en: {
+nav:["Home","Services","About","Our values","Contact"],
+eyebrow:"Innovation serving your ambitions",
+hero:"Connect ideas.<br><span>Shape the future.</span>",
+heroText:"HKïng ProNet supports individuals, entrepreneurs, businesses, organizations and institutions through technological, digital, creative and professional solutions.",
+heroButtons:["Explore our services →","Start a project"],
+stats:["<strong>01</strong> Technology","<strong>02</strong> Creativity","<strong>03</strong> Communication","<strong>04</strong> Business"],
+serviceTag:"Our areas of expertise",
+serviceTitle:"Solutions designed to move your projects forward.",
+serviceIntro:"A cross-disciplinary approach combining technology, communication, creativity and professional support.",
+names:["Technology & Digital","Communication & Media","Design & Creativity","Business & Services"],
+descriptions:["Digital tools tailored to the needs of individuals and professional organizations.","Strategies and communication materials to strengthen your presence and deliver your message effectively.","A consistent visual identity that gives your projects and brand a distinctive character.","Support solutions to structure, present and develop your initiatives."],
+items:[
+["Website design and development","IT and digital solutions","IT assistance and support","Automation and productivity tools","Digital transformation consulting"],
+["Institutional communication","Social media management and strategy","Digital content creation","Professional writing","Media production and promotion"],
+["Visual identity and graphic design","Logo and visual material creation","Advertising and promotional design","Professional presentations","Digital media creation"],
+["Project support","Professional consulting and organization","Business documents and presentations","Commercial visibility solutions","Collaboration and networking"]],
+discover:"Explore services",close:"Close services",details:"How can we support you?",request:"Request this service",
+aboutTag:"Who are we?",aboutTitle:"A modern vision, a borderless ambition.",
+aboutPanel:"A vision: making the possibilities of digital technology accessible and useful to professional ambitions.",
+about:["HKïng ProNet is a brand focused on digital, technological, creative and professional solutions.","Our approach is based on listening, needs analysis, designing tailored solutions and continuously pursuing quality.","We aim to contribute to modern practices, showcase initiatives and create new opportunities."],
+aboutButton:"Let's discuss your project →",valuesTag:"Our commitment",valuesTitle:"The principles that guide our work.",
+values:[["Innovation","Explore modern approaches to meet today's and tomorrow's challenges."],["Professionalism","Prioritize rigor, quality and respect for commitments made with every client."],["Accessibility","Design clear solutions adapted to needs and available resources."]],
+contactTag:"Get in touch",contactTitle:"Your next idea deserves a solution.",contactIntro:"Tell us what you need. We can discuss your project and explore opportunities for collaboration.",
+contactLabels:["PROFESSIONAL WHATSAPP","EMAIL","AVAILABILITY"],availability:"Upon request and depending on the project",
+form:["Your name or organization","Your email address","Area of interest","Briefly describe your project...","Send my request via WhatsApp →","Your information will be used to prepare your WhatsApp message. No account or payment is required."],
+options:["Select an area of interest","Technology & Digital","Communication & Media","Design & Creativity","Business & Services","Partnership / Collaboration","Other enquiry"],
+footer:["Home","Services","About","Contact"],rights:"All rights reserved.",
+greeting:"Hello HKïng ProNet,",name:"Name",email:"Email",area:"Area",project:"Project",required:"Please complete all required fields."
+}
+};
+
+function applyLanguage(language) {
+ const lang=language==="en"?"en":"fr", t=copy[lang];
+ document.documentElement.lang=lang; languageSelector.value=lang;
+ const put=(selector,value,html=false)=>{const el=document.querySelector(selector);if(el){if(html)el.innerHTML=value;else el.textContent=value;}};
+ document.querySelectorAll("#navLinks a").forEach((el,i)=>{if(t.nav[i])el.textContent=t.nav[i];});
+ put(".hero .eyebrow",t.eyebrow);put(".hero h1",t.hero,true);put(".hero-content > p",t.heroText);
+ document.querySelectorAll(".hero-buttons a").forEach((el,i)=>{if(t.heroButtons[i])el.textContent=t.heroButtons[i];});
+ document.querySelectorAll(".hero-bottom span").forEach((el,i)=>{if(t.stats[i])el.innerHTML=t.stats[i];});
+ put("#services .section-tag",t.serviceTag);put("#services .section-head h2",t.serviceTitle);put("#services .section-head p",t.serviceIntro);
+ document.querySelectorAll(".service-card").forEach((card,i)=>{
+  const h=card.querySelector("h3"),p=card.querySelector("p");if(h)h.textContent=t.names[i];if(p)p.textContent=t.descriptions[i];
+  card.querySelectorAll("ul li").forEach((li,j)=>{if(t.items[i][j])li.textContent=t.items[i][j];});
+  const toggle=card.querySelector(".service-toggle");if(toggle)toggle.textContent=toggle.getAttribute("aria-expanded")==="true"?t.close:t.discover;
+  const panel=card.querySelector(".service-details");if(panel){
+   const heading=panel.querySelector("h4");if(heading)heading.textContent=t.details;
+   panel.querySelectorAll(".service-detail-item").forEach((row,j)=>{
+    const p=row.querySelector("p"),a=row.querySelector("a"),service=t.items[i][j]||"";
+    if(p)p.textContent=service;if(a){a.textContent=t.request;a.href="https://wa.me/243839111911?text="+encodeURIComponent(t.greeting+"\\n\\n"+(lang==="en"?"I would like information about this service:":"Je souhaite obtenir des informations sur le service suivant :")+"\\n"+(lang==="en"?"Category: ":"Catégorie : ")+t.names[i]+"\\n"+(lang==="en"?"Service: ":"Service : ")+service);}
+   });
+  }
+ });
+ put(".about-panel p",t.aboutPanel);put(".about-copy .section-tag",t.aboutTag);put(".about-copy h2",t.aboutTitle);
+ document.querySelectorAll(".about-copy > p").forEach((el,i)=>{if(t.about[i])el.textContent=t.about[i];});put(".about-copy .btn",t.aboutButton);
+ put("#valeurs .section-tag",t.valuesTag);put("#valeurs .section-head h2",t.valuesTitle);
+ document.querySelectorAll(".values-grid .value").forEach((el,i)=>{const h=el.querySelector("h3"),p=el.querySelector("p");if(h)h.textContent=t.values[i][0];if(p)p.textContent=t.values[i][1];});
+ put(".contact-info .section-tag",t.contactTag);put(".contact-info h2",t.contactTitle);put(".contact-info > p",t.contactIntro);
+ document.querySelectorAll(".contact-detail").forEach((el,i)=>{const strong=el.querySelector("strong");if(strong)strong.textContent=t.contactLabels[i];if(i===2&&strong&&strong.nextSibling)strong.nextSibling.textContent="\\n"+t.availability+"\\n";});
+ const form=document.getElementById("contactForm");
+ if(form){
+  ["#name","#email","#subject","#message"].forEach((s,i)=>{const el=form.querySelector(s);if(el)el.placeholder=t.form[i];});
+  form.querySelectorAll("#subject option").forEach((el,i)=>{if(t.options[i])el.textContent=t.options[i];});
+  const submit=form.querySelector("button[type=submit]");if(submit)submit.textContent=t.form[4];
+  const note=form.querySelector("button + p");if(note)note.textContent=t.form[5];
+ }
+ document.querySelectorAll(".footer-links a").forEach((el,i)=>{if(t.footer[i])el.textContent=t.footer[i];});
+ const footer=document.querySelector(".footer-bottom p");if(footer)footer.innerHTML="© <span id='year'>"+new Date().getFullYear()+"</span> HKïng ProNet. "+t.rights;
+ document.title="HKïng ProNet | "+(lang==="fr"?"Innovation, Technologie & Solutions":"Innovation, Technology & Solutions");
+ const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=lang==="fr"?"HKïng ProNet : solutions technologiques, digitales, communication, design et services professionnels.":"HKïng ProNet: technology, digital, communication, design and professional solutions.";
+ try{localStorage.setItem("hking-pronet-language",lang);}catch(error){}
+}
+function initialLanguage(){
+ try{const saved=localStorage.getItem("hking-pronet-language");if(saved==="fr"||saved==="en")return saved;}catch(error){}
+ const browser=(navigator.languages&&navigator.languages[0])||navigator.language||"fr";
+ return browser.toLowerCase().startsWith("en")?"en":"fr";
+}
+
 // ANNÉE AUTOMATIQUE
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
+applyLanguage(initialLanguage());
 </script>
 
 </body>
