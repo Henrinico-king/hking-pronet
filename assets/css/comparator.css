@@ -1,0 +1,64 @@
+
+/* HKïng ProNet — comparateur intelligent */
+.compare-page{min-height:100vh}
+.compare-back{font-size:12px;padding:9px 15px}
+.compare-hero{padding:75px 0 38px}
+.compare-hero h1{max-width:850px;margin:15px 0 18px;font-size:clamp(36px,6vw,66px);line-height:1.12;letter-spacing:-2px}
+.compare-hero> .container>p{max-width:800px;color:var(--muted);font-size:15px}
+.compare-disclaimer{max-width:900px;margin-top:30px;padding:20px 22px;border:1px solid rgba(245,199,106,.35);border-left:4px solid var(--gold);border-radius:13px;background:rgba(245,199,106,.055)}
+.compare-disclaimer strong{display:block;margin-bottom:6px;color:var(--gold);font-size:14px}
+.compare-disclaimer p{color:#d4dced;font-size:12px;line-height:1.7}
+.compare-workspace{padding-top:50px}
+.compare-section-head{max-width:800px}
+.compare-panel{min-width:0;margin:0 0 22px;padding:26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#121b30,#0d1322)}
+.compare-panel legend{padding:0 10px;color:var(--gold);font-size:17px;font-weight:800}
+.panel-intro{margin:0 0 20px;color:var(--muted);font-size:12px}
+.compare-fields{display:grid;gap:17px}
+.compare-fields-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.compare-field{display:grid;gap:7px;min-width:0}
+.compare-field-wide{grid-column:1/-1}
+.compare-field label,.weight-control label{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#e9edf6;font-size:12px;font-weight:700}
+.compare-field input,.compare-field select,.compare-field textarea{width:100%;min-width:0;min-height:45px;padding:11px 12px;border:1px solid rgba(255,255,255,.13);border-radius:9px;background:#0b1221;color:var(--white);font-size:13px}
+.compare-field select option{background:#10172a}
+.compare-field textarea{min-height:76px;resize:vertical}
+.compare-field small{color:var(--muted);font-size:10px;line-height:1.5}
+.compare-field input:focus,.compare-field select:focus,.compare-field textarea:focus{border-color:var(--cyan);outline:2px solid rgba(54,229,245,.2);outline-offset:1px}
+.weight-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.weight-control{min-width:0;padding:15px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+.weight-control output{color:var(--gold);font-variant-numeric:tabular-nums}
+.weight-control input{width:100%;margin-top:15px;accent-color:var(--gold)}
+.weight-note{margin-top:16px;color:var(--muted);font-size:11px;line-height:1.65}
+.provider-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.provider-card{display:grid;align-content:start;gap:15px;min-width:0;padding:20px;border:1px solid rgba(54,229,245,.2);border-radius:15px;background:rgba(8,14,28,.62)}
+.provider-card-optional{border-style:dashed;border-color:rgba(245,199,106,.35)}
+.provider-card-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.provider-card-head h3{font-size:16px}
+.provider-number{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(120deg,var(--gold),#fff0b9);color:#17121a;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:900}
+.optional-label{margin-left:auto;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1px}
+.rating-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.compare-actions{display:flex;flex-wrap:wrap;gap:12px;margin:27px 0 8px}
+.compare-actions button{min-height:48px}
+.compare-status{min-height:1.5em;color:var(--cyan);font-size:12px}
+.compare-results{margin-top:28px;padding:clamp(20px,4vw,34px);border:1px solid rgba(54,229,245,.28);border-radius:18px;background:linear-gradient(145deg,#121b30,#0d1322)}
+.compare-results[hidden]{display:none}
+.compare-results h2{margin-bottom:10px;font-size:clamp(22px,3vw,30px)}
+.results-note,.result-method{margin-bottom:17px;color:var(--muted);font-size:12px;line-height:1.7}
+.result-lead{margin:18px 0;padding:15px 18px;border-left:3px solid var(--gold);background:rgba(245,199,106,.06);color:#fff1c9;font-size:14px;font-weight:700}
+.result-table-wrap{overflow-x:auto;margin:18px 0}
+.result-table{width:100%;border-collapse:collapse;min-width:540px;font-size:12px}
+.result-table th,.result-table td{padding:12px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.result-table th{color:var(--gold);font-weight:800}
+.result-table td{color:#e4e9f3}
+.result-provider-name{font-weight:800;color:var(--white)}
+.result-score{color:var(--cyan);font-weight:800;font-variant-numeric:tabular-nums}
+.result-source{display:inline-block;margin:4px 0;color:var(--cyan);font-size:11px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.result-source-note{display:block;color:var(--muted);font-size:10px}
+.result-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.result-provider-card{padding:15px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+.result-provider-card h3{font-size:14px;margin-bottom:5px}
+.result-provider-card p{font-size:11px;color:var(--muted)}
+.result-provider-card strong{display:block;margin:8px 0;color:var(--gold);font-size:22px}
+.result-wa{margin-top:15px}
+.compare-footer-note{margin-top:18px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.7}
+@media(max-width:1000px){.provider-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.provider-card-optional{grid-column:1/-1}.weight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.compare-hero{padding:48px 0 22px}.compare-hero h1{letter-spacing:-1px}.compare-workspace{padding-top:38px}.compare-panel{padding:20px 16px}.compare-fields-three,.provider-grid,.weight-grid,.result-card-grid{grid-template-columns:1fr}.provider-card-optional{grid-column:auto}.compare-actions{display:grid}.compare-actions button{width:100%}.compare-back{padding:8px 10px;font-size:10px}.compare-page .navbar{gap:8px}.compare-page .logo{font-size:17px}.compare-page .logo small{letter-spacing:2px}}
