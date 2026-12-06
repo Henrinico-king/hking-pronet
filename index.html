@@ -634,29 +634,32 @@ const languageSelector = document.getElementById("language");
 languageSelector.innerHTML = '<option value="fr">Français</option><option value="en">English</option>';
 languageSelector.addEventListener("change", () => applyLanguage(languageSelector.value));
 
-// FORMULAIRE WHATSAPP
+// FORMULAIRE WHATSAPP — MESSAGE DANS LA LANGUE ACTIVE
 document.getElementById("contactForm")
 .addEventListener("submit", function(event) {
   event.preventDefault();
-
+  const lang = document.documentElement.lang === "en" ? "en" : "fr";
+  const t = copy[lang];
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const subject = document.getElementById("subject").value;
   const message = document.getElementById("message").value.trim();
 
   if (!name || !email || !subject || !message) {
-    alert("Veuillez compléter tous les champs.");
+    alert(t.required);
     return;
   }
 
-  const text =
-    "Bonjour HKïng ProNet,%0A%0A" +
-    "Nom : " + encodeURIComponent(name) + "%0A" +
-    "E-mail : " + encodeURIComponent(email) + "%0A" +
-    "Domaine : " + encodeURIComponent(subject) + "%0A" +
-    "Projet : " + encodeURIComponent(message);
+  const body = [
+    t.greeting,
+    "",
+    t.name + " : " + name,
+    t.email + " : " + email,
+    t.area + " : " + subject,
+    t.project + " : " + message
+  ].join("\n");
 
-  const url = "https://wa.me/243839111911?text=" + text;
+  const url = "https://wa.me/243839111911?text=" + encodeURIComponent(body);
   window.open(url, "_blank", "noopener,noreferrer");
 });
 
