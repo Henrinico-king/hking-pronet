@@ -13,6 +13,10 @@
 <meta property="og:title" content="HKïng ProNet">
 <meta property="og:description" content="Connecter les idées. Concevoir l'avenir.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="HKïng ProNet">
+<meta property="og:locale" content="fr_CD">
+<meta name="twitter:title" content="HKïng ProNet | Innovation & Professional Solutions">
+<meta name="twitter:description" content="Technology, digital, communication, design and professional services.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -30,7 +34,7 @@
   --radius:20px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
 body{
   font-family:'Inter',sans-serif;
   background:var(--bg);
@@ -49,6 +53,13 @@ button{cursor:pointer}
 }
 .glow.one{background:var(--cyan);top:10%;left:-180px}
 .glow.two{background:var(--purple);bottom:5%;right:-180px}
+
+/* ACCESSIBILITÉ */
+.skip-link{position:absolute;left:14px;top:-100px;z-index:200;padding:11px 16px;border-radius:9px;background:var(--gold);color:#17121a;font-weight:800}
+.skip-link:focus{top:14px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.contact-detail a{color:var(--white);text-decoration:underline;text-decoration-color:rgba(54,229,245,.55);text-underline-offset:3px}
+.contact-detail a:hover{color:var(--cyan)}
 
 /* HEADER */
 header{
@@ -347,6 +358,7 @@ footer p{color:var(--muted);font-size:11px}
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Passer au contenu principal</a>
 <div class="glow one"></div>
 <div class="glow two"></div>
 
@@ -399,12 +411,12 @@ HK<span class="crowned">ï<span>♛</span></span>ng ProNet
 <option value="ha">Hausa</option>
 <option value="yo">Yorùbá</option>
 </select>
-<button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+<button type="button" class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button>
 </div>
 </div>
 </header>
 
-<main>
+<main id="main-content">
 
 <section class="hero" id="accueil">
 <div class="container">
@@ -547,11 +559,11 @@ et professionnelles.
 
 <div class="contact-detail">
 <strong>WHATSAPP PROFESSIONNEL</strong>
-+243 839 111 911
+<a href="tel:+243839111911">+243 839 111 911</a>
 </div>
 <div class="contact-detail">
 <strong>COURRIER ÉLECTRONIQUE</strong>
-hkingprobusiness@gmail.com
+<a href="mailto:hkingprobusiness@gmail.com">hkingprobusiness@gmail.com</a>
 </div>
 <div class="contact-detail">
 <strong>DISPONIBILITÉ</strong>
@@ -620,16 +632,34 @@ aria-label="Contacter HKïng ProNet sur WhatsApp">◉</a>
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", () => {
-  const opened = navLinks.classList.toggle("open");
+function updateMenuLabel() {
+  const lang = document.documentElement.lang === "en" ? "en" : "fr";
+  const opened = navLinks.classList.contains("open");
+  menuToggle.setAttribute("aria-label", lang === "en"
+    ? (opened ? "Close menu" : "Open menu")
+    : (opened ? "Fermer le menu" : "Ouvrir le menu"));
+}
+
+function setMenuOpen(opened) {
+  navLinks.classList.toggle("open", opened);
   menuToggle.setAttribute("aria-expanded", String(opened));
+  updateMenuLabel();
+}
+
+menuToggle.addEventListener("click", () => setMenuOpen(!navLinks.classList.contains("open")));
+document.querySelectorAll(".nav-links a").forEach(link => link.addEventListener("click", () => setMenuOpen(false)));
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && navLinks.classList.contains("open")) {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
 });
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
+document.addEventListener("click", event => {
+  if (navLinks.classList.contains("open") && !navLinks.contains(event.target) && !menuToggle.contains(event.target)) {
+    setMenuOpen(false);
+  }
 });
 
 // LANGUES OFFICIELLES : FRANÇAIS / ENGLISH
@@ -690,10 +720,14 @@ document.querySelectorAll(".service-card").forEach((card, index) => {
   // Zone de détails
   const details = document.createElement("div");
   details.className = "service-details";
+  details.id = "serviceDetails" + (index + 1);
   details.hidden = true;
+  toggle.setAttribute("aria-controls", details.id);
 
   const heading = document.createElement("h4");
+  heading.id = "serviceDetailsHeading" + (index + 1);
   heading.textContent = "Comment pouvons-nous vous accompagner ?";
+  details.setAttribute("aria-labelledby", heading.id);
   details.appendChild(heading);
 
   // Préparation des demandes WhatsApp
@@ -816,7 +850,10 @@ greeting:"Hello HKïng ProNet,",name:"Name",email:"Email",area:"Area",project:"P
 
 function applyLanguage(language) {
  const lang=language==="en"?"en":"fr", t=copy[lang];
- document.documentElement.lang=lang; languageSelector.value=lang;
+ document.documentElement.lang=lang;
+ languageSelector.value=lang;
+ languageSelector.setAttribute("aria-label",lang==="en"?"Choose a language":"Choisir une langue");
+ updateMenuLabel();
  const put=(selector,value,html=false)=>{const el=document.querySelector(selector);if(el){if(html)el.innerHTML=value;else el.textContent=value;}};
  document.querySelectorAll("#navLinks a").forEach((el,i)=>{if(t.nav[i])el.textContent=t.nav[i];});
  put(".hero .eyebrow",t.eyebrow);put(".hero h1",t.hero,true);put(".hero-content > p",t.heroText);
@@ -831,7 +868,7 @@ function applyLanguage(language) {
    const heading=panel.querySelector("h4");if(heading)heading.textContent=t.details;
    panel.querySelectorAll(".service-detail-item").forEach((row,j)=>{
     const p=row.querySelector("p"),a=row.querySelector("a"),service=t.items[i][j]||"";
-    if(p)p.textContent=service;if(a){a.textContent=t.request;a.href="https://wa.me/243839111911?text="+encodeURIComponent(t.greeting+"\\n\\n"+(lang==="en"?"I would like information about this service:":"Je souhaite obtenir des informations sur le service suivant :")+"\\n"+(lang==="en"?"Category: ":"Catégorie : ")+t.names[i]+"\\n"+(lang==="en"?"Service: ":"Service : ")+service);}
+    if(p)p.textContent=service;if(a){a.textContent=t.request;a.href="https://wa.me/243839111911?text="+encodeURIComponent(t.greeting+"\n\n"+(lang==="en"?"I would like information about this service:":"Je souhaite obtenir des informations sur le service suivant :")+"\\n"+(lang==="en"?"Category: ":"Catégorie : ")+t.names[i]+"\\n"+(lang==="en"?"Service: ":"Service : ")+service);}
    });
   }
  });
@@ -840,10 +877,13 @@ function applyLanguage(language) {
  put("#valeurs .section-tag",t.valuesTag);put("#valeurs .section-head h2",t.valuesTitle);
  document.querySelectorAll(".values-grid .value").forEach((el,i)=>{const h=el.querySelector("h3"),p=el.querySelector("p");if(h)h.textContent=t.values[i][0];if(p)p.textContent=t.values[i][1];});
  put(".contact-info .section-tag",t.contactTag);put(".contact-info h2",t.contactTitle);put(".contact-info > p",t.contactIntro);
- document.querySelectorAll(".contact-detail").forEach((el,i)=>{const strong=el.querySelector("strong");if(strong)strong.textContent=t.contactLabels[i];if(i===2&&strong&&strong.nextSibling)strong.nextSibling.textContent="\\n"+t.availability+"\\n";});
+ document.querySelectorAll(".contact-detail").forEach((el,i)=>{const strong=el.querySelector("strong");if(strong)strong.textContent=t.contactLabels[i];if(i===2&&strong&&strong.nextSibling)strong.nextSibling.textContent="\n"+t.availability+"\n";});
  const form=document.getElementById("contactForm");
  if(form){
-  ["#name","#email","#subject","#message"].forEach((s,i)=>{const el=form.querySelector(s);if(el)el.placeholder=t.form[i];});
+  ["#name","#email","#subject","#message"].forEach((s,i)=>{
+   const el=form.querySelector(s);
+   if(el){el.placeholder=t.form[i];el.setAttribute("aria-label",t.form[i]);}
+  });
   form.querySelectorAll("#subject option").forEach((el,i)=>{if(t.options[i])el.textContent=t.options[i];});
   const submit=form.querySelector("button[type=submit]");if(submit)submit.textContent=t.form[4];
   const note=form.querySelector("button + p");if(note)note.textContent=t.form[5];
@@ -856,8 +896,13 @@ function applyLanguage(language) {
 }
 function initialLanguage(){
  try{const saved=localStorage.getItem("hking-pronet-language");if(saved==="fr"||saved==="en")return saved;}catch(error){}
- const browser=(navigator.languages&&navigator.languages[0])||navigator.language||"fr";
- return browser.toLowerCase().startsWith("en")?"en":"fr";
+ const preferences=[...(navigator.languages||[]),navigator.language||"fr"];
+ for(const preference of preferences){
+  const locale=String(preference).toLowerCase();
+  if(locale.startsWith("en"))return "en";
+  if(locale.startsWith("fr"))return "fr";
+ }
+ return "fr";
 }
 
 // ANNÉE AUTOMATIQUE
