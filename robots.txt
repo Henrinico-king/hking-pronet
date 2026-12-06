@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://henrinico-king.github.io/hking-pronet/sitemap.xml
