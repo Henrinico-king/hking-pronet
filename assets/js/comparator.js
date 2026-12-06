@@ -71,7 +71,12 @@ function getInitialLanguage() {
     // Continue with the browser language when storage is unavailable.
   }
   const preferences = [...(navigator.languages || []), navigator.language || "fr"];
-  return preferences.some(value => String(value).toLowerCase().startsWith("en")) ? "en" : "fr";
+  for (const preference of preferences) {
+    const locale = String(preference).toLowerCase();
+    if (locale.startsWith("en")) return "en";
+    if (locale.startsWith("fr")) return "fr";
+  }
+  return "fr";
 }
 
 function applyLanguage(language) {
@@ -167,13 +172,26 @@ function collectComparison() {
   providers.sort((a, b) => b.weightedScore - a.weightedScore);
 
   return {
-    service: document.getElementById("serviceType").selectedOptions[0].textContent,
+    serviceKey: document.getElementById("serviceType").value,
     scope: document.getElementById("serviceScope").value.trim(),
     currency: document.getElementById("currency").value,
-    period: document.getElementById("billingCycle").selectedOptions[0].textContent,
+    periodKey: document.getElementById("billingCycle").value,
     weights: weights.map(value => (value / weightTotal) * 100),
     providers
   };
+}
+
+function currentServiceLabel(key) {
+  const serviceKeys = {
+    hosting: "serviceHosting", domain: "serviceDomain", cloud: "serviceCloud",
+    connectivity: "serviceConnectivity", cybersecurity: "serviceCyber", software: "serviceSoftware"
+  };
+  return text(serviceKeys[key] || "serviceLabel");
+}
+
+function currentPeriodLabel(key) {
+  const periodKeys = { monthly: "periodMonthly", annual: "periodAnnual", oneoff: "periodOneoff" };
+  return text(periodKeys[key] || "periodLabel");
 }
 
 function formatPrice(price, currency) {
@@ -197,7 +215,7 @@ function renderResults(data) {
   data.providers.forEach(provider => {
     const card = element("article", "result-provider-card");
     card.appendChild(element("h3", "", provider.name));
-    card.appendChild(element("p", "", formatPrice(provider.price, data.currency) + " · " + data.period));
+    card.appendChild(element("p", "", formatPrice(provider.price, data.currency) + " · " + currentPeriodLabel(data.periodKey)));
     card.appendChild(element("strong", "", provider.weightedScore.toFixed(2) + " / 5"));
     card.appendChild(element("p", "", provider.notes || text("noNotes")));
     cards.appendChild(card);
@@ -249,13 +267,19 @@ function renderResults(data) {
   });
 
   results.appendChild(element("p", "result-method", text("scoreMethod")));
+  const weightNames = ["quality", "coverage", "cost", "security"];
+  const weightSummary = data.weights.map((weight, index) =>
+    text(weightNames[index]) + " " + weight.toFixed(0) + "%"
+  ).join(" · ");
+  results.appendChild(element("p", "result-method",
+    (currentLanguage === "fr" ? "Pondérations appliquées : " : "Applied weights: ") + weightSummary));
   const summaryLines = [
     currentLanguage === "fr" ? "Bonjour HKïng ProNet," : "Hello HKïng ProNet,",
     "",
     currentLanguage === "fr" ? "Je souhaite faire examiner cette comparaison :" : "I would like this comparison to be reviewed:",
-    data.service + " — " + data.scope,
+    currentServiceLabel(data.serviceKey) + " — " + data.scope,
     (currentLanguage === "fr" ? "Devise : " : "Currency: ") + data.currency,
-    (currentLanguage === "fr" ? "Période : " : "Period: ") + data.period,
+    (currentLanguage === "fr" ? "Période : " : "Period: ") + currentPeriodLabel(data.periodKey),
     "",
     ...data.providers.map((provider, index) => [
       (index + 1) + ". " + provider.name,
