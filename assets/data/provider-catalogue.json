@@ -83,7 +83,8 @@
           },
           "url": "https://www.hostinger.com/support/1583426-how-much-does-it-cost-to-register-a-new-domain-at-hostinger/"
         }
-      ]
+      ],
+      "lastUpdated": "2026-12-07"
     },
     {
       "id": "namecheap-stellar-hosting",
@@ -127,8 +128,8 @@
         ]
       },
       "payment": {
-        "fr": "Namecheap publie l’acceptation des cartes Visa, Mastercard, Discover, American Express, Diners Club, JCB et UnionPay, ainsi que PayPal et les dépôts en crypto. L’acceptation d’une carte congolaise dépend de l’émetteur et doit être testée.",
-        "en": "Namecheap lists Visa, Mastercard, Discover, American Express, Diners Club, JCB and UnionPay cards, as well as PayPal and cryptocurrency account deposits. A DRC-issued card still needs to be tested with its issuer and at checkout."
+        "fr": "La page d’aide citée documente les moyens de paiement pour l’enregistrement de domaines : cartes Visa, Mastercard, Discover, American Express, Diners Club, JCB et UnionPay, PayPal et dépôts en crypto. Le moyen effectivement proposé pour l’hébergement et l’acceptation d’une carte congolaise doivent être vérifiés au checkout.",
+        "en": "The cited help page documents payment methods for domain registration: Visa, Mastercard, Discover, American Express, Diners Club, JCB and UnionPay cards, PayPal and cryptocurrency deposits. The actual hosting checkout options and acceptance of a DRC-issued card must be confirmed at checkout."
       },
       "regional": {
         "fr": "La source consultée ne confirme pas spécifiquement le paiement depuis la RDC. Les moyens proposés et les taxes peuvent varier selon le compte et le pays.",
@@ -153,7 +154,8 @@
           },
           "url": "https://www.namecheap.com/support/knowledgebase/article.aspx/35/7/what-payment-methods-do-you-accept-for-domain-registrations/"
         }
-      ]
+      ],
+      "lastUpdated": "2026-12-07"
     },
     {
       "id": "ovhcloud-starter-hosting",
@@ -223,7 +225,8 @@
           },
           "url": "https://www.ovhcloud.com/en/terms-and-conditions/payment/"
         }
-      ]
+      ],
+      "lastUpdated": "2026-12-07"
     },
     {
       "id": "namecheap-domain-registration",
@@ -289,7 +292,8 @@
           },
           "url": "https://www.namecheap.com/support/knowledgebase/article.aspx/35/7/what-payment-methods-do-you-accept-for-domain-registrations/"
         }
-      ]
+      ],
+      "lastUpdated": "2026-12-07"
     },
     {
       "id": "cloudflare-registrar-domain",
@@ -355,7 +359,8 @@
           },
           "url": "https://developers.cloudflare.com/registrar/get-started/register-domain/"
         }
-      ]
+      ],
+      "lastUpdated": "2026-12-07"
     }
   ]
 }
