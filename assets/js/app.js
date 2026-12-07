@@ -166,7 +166,7 @@ document.querySelectorAll(".service-card").forEach((card, index) => {
 
 const copy = {
 fr: {
-nav:["Accueil","Services","Comparateur","Méthode","À propos","Nos valeurs","Engagements","Contact"],
+nav:["Accueil","Services","Catalogue","Comparateur","Méthode","À propos","Nos valeurs","Engagements","Contact"],
 eyebrow:"L'innovation au service de vos ambitions",
 hero:["Connecter les idées.","Concevoir l’avenir."],
 heroText:"HKïng ProNet accompagne les particuliers, entrepreneurs, entreprises, organisations et institutions à travers des solutions technologiques, numériques, créatives et professionnelles.",
@@ -209,7 +209,7 @@ footer:["Accueil","Services","Comparateur","À propos","Contact","Engagements","
 greeting:"Bonjour HKïng ProNet,",name:"Nom",email:"E-mail",requestType:"Type de demande",area:"Domaine",timeline:"Délai souhaité",budget:"Budget indicatif",notSpecified:"Non précisé",project:"Projet",required:"Veuillez compléter les champs obligatoires."
 },
 en: {
-nav:["Home","Services","Compare","Method","About","Our values","Commitments","Contact"],
+nav:["Home","Services","Directory","Compare","Method","About","Our values","Commitments","Contact"],
 eyebrow:"Innovation serving your ambitions",
 hero:["Connect ideas.","Shape the future."],
 heroText:"HKïng ProNet supports individuals, entrepreneurs, businesses, organizations and institutions through technological, digital, creative and professional solutions.",
