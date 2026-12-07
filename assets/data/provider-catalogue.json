@@ -1,0 +1,366 @@
+{
+  "verifiedAt": "2026-12-07",
+  "entries": [
+    {
+      "id": "hostinger-premium-hosting",
+      "category": "hosting",
+      "provider": "Hostinger",
+      "plan": "Premium",
+      "title": {
+        "fr": "Hostinger — Hébergement Premium",
+        "en": "Hostinger — Premium hosting"
+      },
+      "price": {
+        "fr": "1,99 USD / mois affiché",
+        "en": "USD 1.99 / month displayed"
+      },
+      "upfront": {
+        "fr": "95,52 USD payés d’avance pour 48 mois",
+        "en": "USD 95.52 paid upfront for 48 months"
+      },
+      "renewal": {
+        "fr": "10,99 USD / mois au renouvellement (période de 12 mois)",
+        "en": "USD 10.99 / month on renewal (12-month term)"
+      },
+      "billing": {
+        "fr": "Le tarif mensuel affiché est une moyenne sur un engagement prépayé de 48 mois. Le renouvellement est facturé séparément. Une promotion peut expirer.",
+        "en": "The displayed monthly rate is an average across a 48-month prepaid term. Renewal is charged separately. Promotions may expire."
+      },
+      "features": {
+        "fr": [
+          "Jusqu’à 3 sites web",
+          "20 Go de stockage SSD",
+          "Nom de domaine gratuit pendant 1 an sur les extensions éligibles",
+          "Sauvegardes hebdomadaires et CDN inclus",
+          "Assistance prioritaire 24 h/24 et 7 j/7"
+        ],
+        "en": [
+          "Up to 3 websites",
+          "20 GB SSD storage",
+          "Free domain for one year on eligible extensions",
+          "Weekly backups and CDN included",
+          "Priority 24/7 support"
+        ]
+      },
+      "payment": {
+        "fr": "La marque mondiale Hostinger.com publie l’acceptation des cartes Visa, Mastercard et d’autres cartes, de PayPal, Apple Pay, Google Pay, AliPay et des paiements en crypto. La disponibilité effective dépend du pays et du checkout.",
+        "en": "The global Hostinger.com brand lists Visa, Mastercard and other cards, PayPal, Apple Pay, Google Pay, AliPay and cryptocurrency payments. Actual availability depends on country and checkout."
+      },
+      "regional": {
+        "fr": "Hostinger indique vendre dans la plupart des pays et publie une liste d’exclusions limitée. La compatibilité d’une carte émise en RDC et l’option finale proposée au checkout ne sont pas testées ici.",
+        "en": "Hostinger says it sells in most countries and publishes a limited exclusions list. Acceptance of a DRC-issued card and the final checkout options have not been tested here."
+      },
+      "note": {
+        "fr": "Le domaine offert dépend de l’éligibilité de l’extension. Vérifier son prix de renouvellement avant l’achat. Aucun partenariat ni classement n’est revendiqué par HKïng ProNet.",
+        "en": "The included domain depends on TLD eligibility. Check its renewal price before purchase. HKïng ProNet claims no partnership or ranking."
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "Tarif et conditions de l’offre",
+            "en": "Plan pricing and terms"
+          },
+          "url": "https://www.hostinger.com/web-hosting"
+        },
+        {
+          "label": {
+            "fr": "Moyens de paiement mondiaux",
+            "en": "Global payment methods"
+          },
+          "url": "https://www.hostinger.com/support/1583236-what-payment-methods-are-available-at-hostinger/"
+        },
+        {
+          "label": {
+            "fr": "Pays où le service est disponible",
+            "en": "Countries where the service is available"
+          },
+          "url": "https://www.hostinger.com/support/1583271-are-hostinger-services-available-for-purchase-in-every-country/"
+        },
+        {
+          "label": {
+            "fr": "Prix des noms de domaine",
+            "en": "Domain pricing rules"
+          },
+          "url": "https://www.hostinger.com/support/1583426-how-much-does-it-cost-to-register-a-new-domain-at-hostinger/"
+        }
+      ],
+      "lastUpdated": "2026-12-07"
+    },
+    {
+      "id": "namecheap-stellar-hosting",
+      "category": "hosting",
+      "provider": "Namecheap",
+      "plan": "Stellar",
+      "title": {
+        "fr": "Namecheap — Hébergement Stellar",
+        "en": "Namecheap — Stellar hosting"
+      },
+      "price": {
+        "fr": "30 jours d’essai, puis 2,28 USD / mois affichés",
+        "en": "30-day trial, then USD 2.28 / month displayed"
+      },
+      "upfront": {
+        "fr": "Montant total et cycle de facturation à confirmer au checkout",
+        "en": "Total payable and billing cycle to be confirmed at checkout"
+      },
+      "renewal": {
+        "fr": "Tarif de renouvellement exact à confirmer dans le panier",
+        "en": "Exact renewal rate to be confirmed in the cart"
+      },
+      "billing": {
+        "fr": "La page officielle affiche un essai limité à un abonnement par compte, puis un tarif mensuel. Le coût annuel final, les taxes et le renouvellement doivent être lus au checkout avant paiement.",
+        "en": "The official page shows a trial limited to one subscription per account, followed by a monthly rate. Confirm the final annual amount, taxes and renewal at checkout before paying."
+      },
+      "features": {
+        "fr": [
+          "Jusqu’à 3 sites web",
+          "20 Go de stockage SSD",
+          "Jusqu’à 30 boîtes mail",
+          "cPanel et outils WordPress",
+          "Assistance par chat en direct 24 h/24 et 7 j/7"
+        ],
+        "en": [
+          "Up to 3 websites",
+          "20 GB SSD storage",
+          "Up to 30 mailboxes",
+          "cPanel and WordPress tools",
+          "24/7 live-chat support"
+        ]
+      },
+      "payment": {
+        "fr": "La page d’aide citée documente les moyens de paiement pour l’enregistrement de domaines : cartes Visa, Mastercard, Discover, American Express, Diners Club, JCB et UnionPay, PayPal et dépôts en crypto. Le moyen effectivement proposé pour l’hébergement et l’acceptation d’une carte congolaise doivent être vérifiés au checkout.",
+        "en": "The cited help page documents payment methods for domain registration: Visa, Mastercard, Discover, American Express, Diners Club, JCB and UnionPay cards, PayPal and cryptocurrency deposits. The actual hosting checkout options and acceptance of a DRC-issued card must be confirmed at checkout."
+      },
+      "regional": {
+        "fr": "La source consultée ne confirme pas spécifiquement le paiement depuis la RDC. Les moyens proposés et les taxes peuvent varier selon le compte et le pays.",
+        "en": "The source reviewed does not specifically confirm payment from the DRC. Available methods and taxes may vary by account and country."
+      },
+      "note": {
+        "fr": "Ne pas prendre le tarif mensuel affiché comme coût total annuel. Vérifier le panier, le cycle d’engagement et le tarif de renouvellement. Aucun partenariat ni classement n’est revendiqué.",
+        "en": "Do not treat the displayed monthly rate as the full annual cost. Check the cart, commitment term and renewal rate. No partnership or ranking is claimed."
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "Offre et caractéristiques Stellar",
+            "en": "Stellar plan and features"
+          },
+          "url": "https://www.namecheap.com/hosting/shared/"
+        },
+        {
+          "label": {
+            "fr": "Moyens de paiement",
+            "en": "Payment methods"
+          },
+          "url": "https://www.namecheap.com/support/knowledgebase/article.aspx/35/7/what-payment-methods-do-you-accept-for-domain-registrations/"
+        }
+      ],
+      "lastUpdated": "2026-12-07"
+    },
+    {
+      "id": "ovhcloud-starter-hosting",
+      "category": "hosting",
+      "provider": "OVHcloud",
+      "plan": "Starter",
+      "title": {
+        "fr": "OVHcloud — Hébergement Starter",
+        "en": "OVHcloud — Starter hosting"
+      },
+      "price": {
+        "fr": "1,89 USD / mois affiché",
+        "en": "USD 1.89 / month displayed"
+      },
+      "upfront": {
+        "fr": "22,68 USD pour 12 mois, hors taxes",
+        "en": "USD 22.68 for 12 months, excluding taxes"
+      },
+      "renewal": {
+        "fr": "37,08 USD / an au renouvellement, hors taxes",
+        "en": "USD 37.08 / year on renewal, excluding taxes"
+      },
+      "billing": {
+        "fr": "Offre présentée sur 12 mois. Le prix publié est hors taxes ; le montant final dépend de la facturation applicable au compte.",
+        "en": "The offer is presented on a 12-month term. The published price excludes taxes; the final amount depends on the billing rules applicable to the account."
+      },
+      "features": {
+        "fr": [
+          "1 site web",
+          "1 Go de stockage SSD",
+          "2 adresses e-mail et 1 base de données de 250 Mo",
+          "WordPress préinstallé et nom de domaine offert la première année",
+          "Sauvegardes automatiques et certificats SSL illimités"
+        ],
+        "en": [
+          "1 website",
+          "1 GB SSD storage",
+          "2 email addresses and one 250 MB database",
+          "WordPress pre-installed and a domain included for the first year",
+          "Automatic backups and unlimited SSL certificates"
+        ]
+      },
+      "payment": {
+        "fr": "OVHcloud publie les cartes bancaires, PayPal et le compte prépayé parmi ses moyens de paiement. Les options exactes dépendent de l’entité régionale et doivent être vérifiées au checkout.",
+        "en": "OVHcloud lists bank cards, PayPal and a prepaid account among its payment methods. Exact options depend on the regional entity and must be checked at checkout."
+      },
+      "regional": {
+        "fr": "Le tarif provient de la page mondiale OVHcloud. La disponibilité de la commande et les moyens de paiement pour une adresse de facturation en RDC ne sont pas confirmés par cette fiche.",
+        "en": "The price comes from OVHcloud’s worldwide page. Order availability and payment methods for a DRC billing address are not confirmed by this listing."
+      },
+      "note": {
+        "fr": "Le prix est hors taxes et le renouvellement augmente par rapport au tarif initial. Vérifier le pays de facturation, les taxes, les conditions du domaine offert et le renouvellement avant de commander.",
+        "en": "The price excludes taxes and renewal costs more than the introductory term. Confirm billing country, taxes, included-domain conditions and renewal before ordering."
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "Tarifs et caractéristiques de l’hébergement",
+            "en": "Hosting prices and features"
+          },
+          "url": "https://www.ovhcloud.com/en/web-hosting/"
+        },
+        {
+          "label": {
+            "fr": "Moyens de paiement OVHcloud",
+            "en": "OVHcloud payment methods"
+          },
+          "url": "https://www.ovhcloud.com/en/terms-and-conditions/payment/"
+        }
+      ],
+      "lastUpdated": "2026-12-07"
+    },
+    {
+      "id": "namecheap-domain-registration",
+      "category": "domain",
+      "provider": "Namecheap",
+      "plan": "Domain registration",
+      "title": {
+        "fr": "Namecheap — Enregistrement de domaine",
+        "en": "Namecheap — Domain registration"
+      },
+      "price": {
+        "fr": "Prix variable selon l’extension (.com, .net, etc.)",
+        "en": "Price varies by extension (.com, .net, etc.)"
+      },
+      "upfront": {
+        "fr": "Consulter le tarif d’enregistrement du TLD choisi",
+        "en": "Check the registration price for the selected TLD"
+      },
+      "renewal": {
+        "fr": "Consulter séparément le tarif de renouvellement du TLD",
+        "en": "Check the TLD renewal price separately"
+      },
+      "billing": {
+        "fr": "Le prix exact dépend de l’extension et des promotions. La disponibilité et le tarif du domaine .cd n’ont pas été confirmés dans les sources consultées.",
+        "en": "The exact price depends on the TLD and promotions. Availability and pricing for the .cd domain were not confirmed in the sources reviewed."
+      },
+      "features": {
+        "fr": [
+          "Recherche et enregistrement de noms de domaine",
+          "Tarifs distincts selon l’extension et le renouvellement",
+          "Outils de gestion de domaine et de DNS"
+        ],
+        "en": [
+          "Domain name search and registration",
+          "Different prices by TLD and renewal period",
+          "Domain and DNS management tools"
+        ]
+      },
+      "payment": {
+        "fr": "Cartes Visa, Mastercard, Discover, American Express, Diners Club, JCB, UnionPay, PayPal et dépôts en crypto selon les conditions de compte. Une recharge par carte ou PayPal peut nécessiter un minimum de 5 USD.",
+        "en": "Visa, Mastercard, Discover, American Express, Diners Club, JCB and UnionPay cards, PayPal and cryptocurrency deposits subject to account terms. Card or PayPal account-fund top-ups may require a USD 5 minimum."
+      },
+      "regional": {
+        "fr": "L’acceptation effective d’une carte émise en RDC et l’éligibilité d’une extension doivent être contrôlées dans le compte et au checkout.",
+        "en": "Actual acceptance of a DRC-issued card and eligibility of a given TLD must be checked in the account and at checkout."
+      },
+      "note": {
+        "fr": "Ne pas comparer uniquement le prix de première année : le renouvellement, les taxes et les services optionnels peuvent changer le coût total.",
+        "en": "Do not compare first-year prices alone: renewals, taxes and optional services can change the total cost."
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "Recherche de domaines et tarifs",
+            "en": "Domain search and pricing"
+          },
+          "url": "https://www.namecheap.com/domains/"
+        },
+        {
+          "label": {
+            "fr": "Moyens de paiement",
+            "en": "Payment methods"
+          },
+          "url": "https://www.namecheap.com/support/knowledgebase/article.aspx/35/7/what-payment-methods-do-you-accept-for-domain-registrations/"
+        }
+      ],
+      "lastUpdated": "2026-12-07"
+    },
+    {
+      "id": "cloudflare-registrar-domain",
+      "category": "domain",
+      "provider": "Cloudflare",
+      "plan": "Registrar",
+      "title": {
+        "fr": "Cloudflare — Registrar",
+        "en": "Cloudflare — Registrar"
+      },
+      "price": {
+        "fr": "Au prix du registre et de l’ICANN, selon le TLD",
+        "en": "At registry and ICANN cost, depending on the TLD"
+      },
+      "upfront": {
+        "fr": "Aucun montant unique : consulter l’extension recherchée",
+        "en": "No single amount: check the selected TLD"
+      },
+      "renewal": {
+        "fr": "Renouvellement au tarif de liste du registre",
+        "en": "Renewal at the registry’s list price"
+      },
+      "billing": {
+        "fr": "Cloudflare annonce une facturation au coût, sans marge du registrar. Le prix dépend de l’extension et des frais du registre.",
+        "en": "Cloudflare states that it charges registrar cost without an added markup. The price depends on the TLD and registry fees."
+      },
+      "features": {
+        "fr": [
+          "Enregistrement et renouvellement au prix du registre",
+          "DNSSEC disponible",
+          "Données WHOIS masquées par défaut selon les règles applicables"
+        ],
+        "en": [
+          "Registration and renewal at registry cost",
+          "DNSSEC available",
+          "WHOIS data redacted by default where applicable"
+        ]
+      },
+      "payment": {
+        "fr": "Les moyens de paiement et l’acceptation d’un instrument émis en RDC n’ont pas été confirmés dans les pages consultées ; vérifier le checkout du compte.",
+        "en": "Payment methods and acceptance of a DRC-issued instrument were not confirmed in the pages reviewed; check the account checkout."
+      },
+      "regional": {
+        "fr": "La disponibilité dépend de l’extension. Cloudflare impose l’utilisation de ses serveurs de noms pour les domaines enregistrés via son Registrar.",
+        "en": "Availability depends on the TLD. Cloudflare requires domains registered through its Registrar to use Cloudflare nameservers."
+      },
+      "note": {
+        "fr": "Cloudflare indique ne pas prendre en charge les noms de domaine internationalisés (IDN) et exige une adresse e-mail de compte vérifiée. L’extension .cd n’a pas été confirmée.",
+        "en": "Cloudflare says it does not support internationalized domain names (IDNs) and requires a verified account email address. The .cd extension has not been confirmed."
+      },
+      "sources": [
+        {
+          "label": {
+            "fr": "Fonctionnement et prix du Registrar",
+            "en": "Registrar model and pricing"
+          },
+          "url": "https://developers.cloudflare.com/registrar/"
+        },
+        {
+          "label": {
+            "fr": "Conditions et restrictions d’enregistrement",
+            "en": "Registration requirements and restrictions"
+          },
+          "url": "https://developers.cloudflare.com/registrar/get-started/register-domain/"
+        }
+      ],
+      "lastUpdated": "2026-12-07"
+    }
+  ]
+}
