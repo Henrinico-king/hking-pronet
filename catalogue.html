@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests">
+<meta name="description" content="Catalogue documenté de fournisseurs d'hébergement web et de noms de domaine, avec tarifs, renouvellements, paiements et sources officielles.">
+<link rel="canonical" href="https://henrinico-king.github.io/hking-pronet/catalogue.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/catalogue.css">
+<title>Catalogue fournisseurs | HKïng ProNet</title>
+</head>
+<body class="catalogue-page">
+<a class="skip-link" href="#main-content" data-i18n="skip">Passer au contenu principal</a>
+<div class="glow one"></div>
+<div class="glow two"></div>
+<header>
+  <div class="container navbar">
+    <a href="index.html#accueil" class="logo" aria-label="HKïng ProNet accueil">HK<span class="crowned">ï<span>♛</span></span>ng ProNet<small>INNOVATION • EXCELLENCE</small></a>
+    <div class="nav-actions catalogue-nav-actions">
+      <a class="btn btn-outline catalogue-nav-link" href="comparateur.html" data-i18n="compareLink">Comparateur</a>
+      <label class="sr-only" for="catalogueLanguage" data-i18n="languageLabel">Choisir une langue</label>
+      <select class="language" id="catalogueLanguage" aria-label="Choisir une langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+  </div>
+</header>
+<main id="main-content">
+  <section class="catalogue-hero">
+    <div class="container">
+      <div class="section-tag" data-i18n="eyebrow">RÉPERTOIRE DOCUMENTÉ</div>
+      <h1 data-i18n="heroTitle">Des fournisseurs documentés. Des décisions mieux éclairées.</h1>
+      <p data-i18n="heroIntro">Explorez des offres d’hébergement web et d’enregistrement de domaines à partir d’informations publiées par les fournisseurs eux-mêmes.</p>
+      <div class="catalogue-disclaimer" role="note">
+        <strong data-i18n="noticeTitle">Une base transparente, pas un classement publicitaire</strong>
+        <p data-i18n="noticeText">Les données sont un instantané vérifié le 7 décembre 2026. Les tarifs, promotions, taxes et moyens de paiement peuvent varier. HKïng ProNet ne prétend pas avoir testé chaque paiement depuis la RDC, ne vend pas ces offres et ne revendique aucun partenariat avec ces fournisseurs.</p>
+        <p class="catalogue-date"><span data-i18n="verifiedLabel">Dernière vérification documentaire :</span> <time datetime="2026-12-07" id="verifiedAt">7 décembre 2026</time></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalogue-workspace">
+    <div class="container">
+      <div class="section-head catalogue-section-head">
+        <div class="section-tag" data-i18n="catalogueTag">EXPLORER LES OFFRES</div>
+        <h2 data-i18n="catalogueTitle">Le détail avant le choix.</h2>
+        <p data-i18n="catalogueIntro">Consultez le prix initial, le renouvellement, les caractéristiques et les moyens de paiement annoncés. Ouvrez ensuite la source officielle pour confirmer votre situation.</p>
+      </div>
+
+      <div class="catalogue-controls">
+        <div class="catalogue-filters" role="group" aria-label="Filtrer les offres">
+          <button type="button" class="catalogue-filter is-active" data-filter="all" aria-pressed="true" data-i18n="filterAll">Toutes les offres</button>
+          <button type="button" class="catalogue-filter" data-filter="hosting" aria-pressed="false" data-i18n="filterHosting">Hébergement web</button>
+          <button type="button" class="catalogue-filter" data-filter="domain" aria-pressed="false" data-i18n="filterDomains">Noms de domaine</button>
+        </div>
+        <label class="catalogue-search-label" for="catalogueSearch" data-i18n="searchLabel">Rechercher un fournisseur ou une caractéristique</label>
+        <input type="search" id="catalogueSearch" class="catalogue-search" data-i18n-placeholder="searchPlaceholder" placeholder="Ex. : Hostinger, renouvellement, DNSSEC">
+      </div>
+
+      <p class="catalogue-results-status" id="catalogueStatus" role="status" aria-live="polite">Chargement des fiches documentées…</p>
+      <div class="catalogue-grid" id="catalogueGrid" aria-label="Fiches fournisseurs"></div>
+
+      <div class="catalogue-method">
+        <h3 data-i18n="methodTitle">Comment lire ces fiches ?</h3>
+        <ul>
+          <li data-i18n="methodOne">Le prix promotionnel n’est pas le coût total : regardez la somme payée d’avance et le renouvellement.</li>
+          <li data-i18n="methodTwo">Un moyen de paiement accepté à l’international ne garantit pas qu’une carte émise en RDC sera autorisée.</li>
+          <li data-i18n="methodThree">La mention « domaine offert » dépend souvent de l’extension choisie et ne signifie pas que le renouvellement est gratuit.</li>
+          <li data-i18n="methodFour">Aucun score, avis ou classement n’est inventé. Comparez les offres selon votre besoin réel.</li>
+        </ul>
+        <a class="btn btn-primary" href="comparateur.html" data-i18n="openComparator">Ouvrir le comparateur →</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <a href="index.html#accueil" class="logo" aria-label="HKïng ProNet accueil">HK<span class="crowned">ï<span>♛</span></span>ng ProNet<small>INNOVATION • EXCELLENCE</small></a>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="footerHome">Accueil</a>
+        <a href="catalogue.html" data-i18n="footerCatalogue">Catalogue</a>
+        <a href="comparateur.html" data-i18n="footerCompare">Comparateur</a>
+        <a href="privacy.html" data-i18n="footerPrivacy">Confidentialité</a>
+        <a href="terms.html" data-i18n="footerTerms">Conditions</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© <span id="catalogueYear"></span> HKïng ProNet. <span data-i18n="rights">Tous droits réservés.</span></p></div>
+  </div>
+</footer>
+<script src="assets/js/catalogue.js" defer></script>
+</body>
+</html>
