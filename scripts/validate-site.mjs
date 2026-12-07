@@ -79,6 +79,7 @@ assert.match(cataloguePage, /id=["']catalogueGrid["']/, "Catalogue grid is missi
 assert.match(cataloguePage, /assets\/data\/provider-catalogue\.json/, "Catalogue data path is missing");
 assert.match(catalogueJs, /fetch\("assets\/data\/provider-catalogue\.json"\)/, "Catalogue must load its structured data");
 assert.doesNotMatch(catalogueJs, /innerHTML|document\.write\s*\(|eval\s*\(/, "Unsafe catalogue DOM/code execution API detected");
+assert.match(catalogueJs, /link\.rel = "noopener noreferrer"/, "Catalogue source links must protect new tabs");
 assert.equal((catalogueCss.match(/\{/g) ?? []).length, (catalogueCss.match(/\}/g) ?? []).length, "Catalogue CSS braces are unbalanced");
 assert.equal((comparatorCss.match(/\{/g) ?? []).length, (comparatorCss.match(/\}/g) ?? []).length, "Comparator CSS braces are unbalanced");
 
