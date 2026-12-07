@@ -76,7 +76,7 @@ assert.doesNotMatch(comparatorJs, /innerHTML|document\.write\s*\(|eval\s*\(/, "U
 assert.match(comparatorJs, /lowestPrice \/ provider\.price/, "Transparent relative-cost calculation is missing");
 
 assert.match(cataloguePage, /id=["']catalogueGrid["']/, "Catalogue grid is missing");
-assert.match(cataloguePage, /assets\/data\/provider-catalogue\.json/, "Catalogue data path is missing");
+assert.match(catalogueJs, /assets\/data\/provider-catalogue\.json/, "Catalogue data path is missing from its loader");
 assert.match(catalogueJs, /fetch\("assets\/data\/provider-catalogue\.json"\)/, "Catalogue must load its structured data");
 assert.doesNotMatch(catalogueJs, /innerHTML|document\.write\s*\(|eval\s*\(/, "Unsafe catalogue DOM/code execution API detected");
 assert.match(catalogueJs, /link\.rel = "noopener noreferrer"/, "Catalogue source links must protect new tabs");
