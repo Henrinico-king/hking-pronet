@@ -12,18 +12,18 @@ function idsIn(source) {
 
 for (const page of pages) {
   const fullPath = resolve(root, page);
-  assert.ok(existsSync(fullPath), \`Missing page: \${page}\`);
+  assert.ok(existsSync(fullPath), "Missing page: " + page);
   const html = readFileSync(fullPath, "utf8");
   const ids = idsIn(html);
-  assert.equal(new Set(ids).size, ids.length, \`Duplicate id in \${page}\`);
+  assert.equal(new Set(ids).size, ids.length, "Duplicate id in " + page);
   pageIds.set(page, new Set(ids));
 
-  assert.match(html, /http-equiv=["']Content-Security-Policy["']/i, \`Missing CSP in \${page}\`);
-  assert.match(html, /script-src 'self'/, \`CSP must restrict scripts to same-origin files in \${page}\`);
-  assert.doesNotMatch(html, /<style[\s>]/i, \`Inline style block found in \${page}\`);
-  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/i, \`Inline script found in \${page}\`);
-  assert.doesNotMatch(html, /\sstyle=["']/i, \`Inline style attribute found in \${page}\`);
-  assert.doesNotMatch(html, /\son[a-z]+\s*=/i, \`Inline event handler found in \${page}\`);
+  assert.match(html, /http-equiv=["']Content-Security-Policy["']/i, "Missing CSP in " + page);
+  assert.match(html, /script-src 'self'/, "CSP must restrict scripts to same-origin files in " + page);
+  assert.doesNotMatch(html, /<style[\s>]/i, "Inline style block found in " + page);
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/i, "Inline script found in " + page);
+  assert.doesNotMatch(html, /\sstyle=["']/i, "Inline style attribute found in " + page);
+  assert.doesNotMatch(html, /\son[a-z]+\s*=/i, "Inline event handler found in " + page);
 
   const attributes = [...html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)].map(match => match[1]);
   for (const value of attributes) {
@@ -32,19 +32,19 @@ for (const page of pages) {
     const destination = targetPath
       ? resolve(root, dirname(page), decodeURIComponent(targetPath.split("?")[0]))
       : fullPath;
-    assert.ok(existsSync(destination), \`Broken local link/resource in \${page}: \${value}\`);
+    assert.ok(existsSync(destination), "Broken local link/resource in " + page + ": " + value);
 
     if (fragment && destination.toLowerCase().endsWith(".html")) {
       const destinationPage = pages.find(candidate => resolve(root, candidate) === destination);
       if (destinationPage) {
         const targetIds = pageIds.get(destinationPage) ?? new Set(idsIn(readFileSync(destination, "utf8")));
-        assert.ok(targetIds.has(decodeURIComponent(fragment)), \`Broken anchor in \${page}: \${value}\`);
+        assert.ok(targetIds.has(decodeURIComponent(fragment)), "Broken anchor in " + page + ": " + value);
       }
     }
   }
 
   for (const match of html.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)) {
-    assert.match(match[0], /rel=["'][^"']*noopener/i, \`External new-tab link needs rel=noopener in \${page}\`);
+    assert.match(match[0], /rel=["'][^"']*noopener/i, "External new-tab link needs rel=noopener in " + page);
   }
 }
 
@@ -88,14 +88,17 @@ const ids = new Set();
 for (const entry of catalogueData.entries) {
   assert.ok(entry.id && !ids.has(entry.id), "Catalogue entry IDs must be present and unique");
   ids.add(entry.id);
-  assert.ok(["hosting", "domain"].includes(entry.category), \`Unknown catalogue category in \${entry.id}\`);
-  assert.ok(entry.provider && entry.plan, \`Provider and plan are required in \${entry.id}\`);
-  assert.ok(entry.sources.length >= 1, \`At least one source is required in \${entry.id}\`);
-  for (const source of entry.sources) assert.match(source.url, /^https:\/\//, \`Official HTTPS source is required in \${entry.id}\`);
-  for (const key of ["price", "upfront", "renewal", "billing", "features", "payment", "regional", "note"]) {
-    assert.ok(entry[key].fr && entry[key].en, \`Bilingual \${key} field is required in \${entry.id}\`);
+  assert.ok(["hosting", "domain"].includes(entry.category), "Unknown catalogue category in " + entry.id);
+  assert.ok(entry.provider && entry.plan, "Provider and plan are required in " + entry.id);
+  assert.ok(entry.sources.length >= 1, "At least one source is required in " + entry.id);
+  assert.equal(entry.lastUpdated, catalogueData.verifiedAt, "Each entry needs an explicit verification date: " + entry.id);
+  for (const source of entry.sources) {
+    assert.match(source.url, /^https:\/\//, "Official HTTPS source is required in " + entry.id);
+    assert.ok(source.label.fr && source.label.en, "Source labels must be bilingual in " + entry.id);
   }
-  assert.equal(entry.lastUpdated || "2026-12-07", "2026-12-07");
+  for (const key of ["price", "upfront", "renewal", "billing", "features", "payment", "regional", "note"]) {
+    assert.ok(entry[key].fr && entry[key].en, "Bilingual " + key + " field is required in " + entry.id);
+  }
 }
 
 assert.match(robots, /Sitemap:\s*https:\/\/henrinico-king\.github\.io\/hking-pronet\/sitemap\.xml/);
@@ -104,4 +107,4 @@ assert.match(sitemap, /privacy\.html/);
 assert.match(sitemap, /terms\.html/);
 assert.equal((css.match(/\{/g) ?? []).length, (css.match(/\}/g) ?? []).length, "Main CSS braces are unbalanced");
 
-console.log(\`Static validation passed: \${pages.length} HTML pages, local links/assets, CSP baseline, forms, comparator and \${catalogueData.entries.length} documented catalogue listings.\`);
+console.log("Static validation passed: " + pages.length + " HTML pages, local links/assets, CSP baseline, forms, comparator and " + catalogueData.entries.length + " documented catalogue listings.");
